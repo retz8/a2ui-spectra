@@ -12,8 +12,6 @@
   attach to the running agent, see every turn, check and preview it, record and replay it.
 </p>
 
-<p align="center"><b>Status:</b> not released yet. Spectra runs from source; see <a href="tools/spectra/README.md"><code>tools/spectra/</code></a>.</p>
-
 <p align="center">
   <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#how-each-part-works">Design docs</a>
 </p>

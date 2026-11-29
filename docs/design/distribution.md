@@ -184,7 +184,7 @@ a2ui-spectra: Linux with musl is not supported. a2ui-spectra runs on Linux with 
 
 The command, its npm launcher and its PyPI package are named `a2ui-spectra`. Every other package takes it as its prefix: the platform packages `a2ui-spectra-<platform>`, the two wrappers `a2ui-spectra-instrumentation`, one on npm and one on PyPI, the preview core `a2ui-spectra-preview` and the adapters `a2ui-spectra-preview-<framework>`. Spectra is aimed at moving into upstream's `tools/` folder, where it becomes `@a2ui/spectra`, and how it ships from there is upstream's decision.
 
-Each npm name is first created by a placeholder, published by hand before the first release: version `0.0.0-placeholder` under the dist-tag `placeholder`, holding a manifest, `LICENSE` and a README saying that the first release is on its way and naming the repository. A trusted publisher is configured on a package that already exists, so the placeholder comes first and the release workflow publishes the release after it. After the first release each placeholder is deprecated, with a message naming the release. If npm shows you `0.0.0-placeholder`, install `0.1.0` or later.
+Each npm name is first created by a placeholder, published by hand before the first release: version `0.0.0-placeholder` under the dist-tag `placeholder`, holding a manifest, `LICENSE` and a README saying that the first release is on its way and naming the repository. A trusted publisher is configured on a package that already exists, so the placeholder comes first and the release workflow publishes the release after it. After the first release each placeholder is taken away: its `placeholder` dist-tag removed and its version unpublished, or, where npm refuses the unpublish, deprecated with a message naming the release. If npm shows you `0.0.0-placeholder`, install `0.1.0` or later.
 
 ### The version
 
@@ -508,7 +508,6 @@ Whether a binary holding LGPL code fits upstream's distribution is for upstream'
 - The binaries are not signed with a paid developer identity, and the macOS binaries are not notarised.
 - The install scripts verify the SHA-256 against `checksums.txt` from the same release, not the attestation; verify the attestation yourself where it matters.
 - The binary never tells you a newer release exists.
-- Until the first release, the real run's draft, attestation, trusted publishing and publication have not run; dry runs have run everything before them.
 
 ## Building and checking it yourself
 

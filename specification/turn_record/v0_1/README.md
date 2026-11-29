@@ -4,7 +4,7 @@ This directory contains version 0.1 of the A2UI turn record: a file format for o
 
 ## Status
 
-**This version is a draft.** It is amended in place until the first release of Spectra ships it, which closes it. A release reads the versions it knows and refuses a record of any other, one of a newer version with a line naming the version met, the versions it reads and Spectra as the side to upgrade. The rules are in the turn record's [Versions](docs/turn_record.md#versions) section.
+**This version is closed.** Spectra `0.1.0`, the first release, shipped it; an amendment goes into the next version. A release reads the versions it knows and refuses a record of any other, one of a newer version with a line naming the version met, the versions it reads and Spectra as the side to upgrade. The rules are in the turn record's [Versions](docs/turn_record.md#versions) section.
 
 ## The specification
 
