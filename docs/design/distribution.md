@@ -508,6 +508,7 @@ Whether a binary holding LGPL code fits upstream's distribution is for upstream'
 - The binaries are not signed with a paid developer identity, and the macOS binaries are not notarised.
 - The install scripts verify the SHA-256 against `checksums.txt` from the same release, not the attestation; verify the attestation yourself where it matters.
 - The binary never tells you a newer release exists.
+- Until the first release, the real run's draft, attestation, trusted publishing and publication have not run; dry runs have run everything before them.
 
 ## Building and checking it yourself
 
