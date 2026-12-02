@@ -35,7 +35,7 @@
     typescript: "test_data/wrapper_capture/v0_1/express_generate_two_catalogs/expected_typescript.json"
 
 - name: generate_failed
-  description: "A failed prompt generation: Direct JSON on catalogs of mixed protocol versions, the basic catalog at v0.9 and a catalog at v0.9.1, which TypeScript's generator rejects; Python's agent SDK rejects them when the format is built, before the generator, so the case runs in TypeScript only."
+  description: "A failed prompt generation: Direct JSON on catalogs of mixed protocol versions, the basic catalog at v0.9 and a catalog at v0.9.1, which TypeScript's generator rejects; Python's agent SDK takes v0.9 and v0.9.1 catalogs together and generates their prompt, so the case runs in TypeScript only."
   action: capture_wrapper
   job: "test_data/wrapper_capture/v0_1/generate_failed/input.json"
   expect: "test_data/wrapper_capture/v0_1/generate_failed/expected.json"
@@ -315,6 +315,14 @@
   expect:
     python: "test_data/wrapper_capture/v0_1/express_positional_check_rule_property/expected_python.json"
     typescript: "test_data/wrapper_capture/v0_1/express_positional_check_rule_property/expected_typescript.json"
+
+- name: express_positional_local_defs
+  description: "Express on the readers catalog: Crate's accessibility, metadata extensions and check rules refer to the common types through the catalog's own $defs; both take accessibility and metadata as the envelope's, TypeScript takes rules out of the positional arguments, Python keeps its slot."
+  action: capture_wrapper
+  job: "test_data/wrapper_capture/v0_1/express_positional_local_defs/input.json"
+  expect:
+    python: "test_data/wrapper_capture/v0_1/express_positional_local_defs/expected_python.json"
+    typescript: "test_data/wrapper_capture/v0_1/express_positional_local_defs/expected_typescript.json"
 
 - name: express_positional_root_beside_all_of
   description: "Express on the readers catalog: Shelf has a property of its own schema beside the allOf entry declaring component; Python reads the allOf entry's properties first, TypeScript the schema's own."

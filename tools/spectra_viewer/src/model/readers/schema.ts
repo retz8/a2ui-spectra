@@ -92,10 +92,47 @@ function pointerOf(root: Schema, pointer: string): unknown {
   return current;
 }
 
-/** The common type a `$ref` names, as TypeScript's `commonDefName` reads it. */
+/**
+ * The common type names TypeScript takes from a catalog's own `#/$defs/`:
+ * its `COMMON_DEF_NAMES` at the pin, the three mixins and the names of web
+ * core's standard definitions of v0.9 and v1.0.
+ */
+const COMMON_DEF_NAMES = new Set([
+  'AccessibilityAttributes',
+  'Action',
+  'CallId',
+  'CheckRule',
+  'Checkable',
+  'Child',
+  'ChildList',
+  'ComponentCommon',
+  'ComponentCommonMetadata',
+  'ComponentId',
+  'DataBinding',
+  'DynamicBoolean',
+  'DynamicNumber',
+  'DynamicString',
+  'DynamicStringList',
+  'DynamicValue',
+  'Extensions',
+  'FunctionCall',
+  'FunctionCommon',
+  'FunctionResponse',
+  'IndexSystemFunction',
+  'Surface',
+]);
+
+/**
+ * The common type a `$ref` names, as TypeScript's `commonDefName` reads it:
+ * a reference into `common_types.json`, or one into the catalog's own
+ * `$defs` or `definitions` under a common type's name.
+ */
 function commonDefName(ref: unknown): string | undefined {
   if (typeof ref !== 'string') return undefined;
-  return /(?:^|\/)common_types\.json#\/(?:\$defs|definitions)\/(\w+)$/.exec(ref)?.[1];
+  const common = /(?:^|\/)common_types\.json#\/(?:\$defs|definitions)\/(\w+)$/.exec(ref)?.[1];
+  if (common !== undefined) return common;
+  const local = /^#\/(?:\$defs|definitions)\/(\w+)$/.exec(ref)?.[1];
+  return local !== undefined && COMMON_DEF_NAMES.has(local) ? local : undefined;
 }
 
 /**
@@ -351,7 +388,34 @@ function positionalOf(schema: Schema, root: Schema, sdk: ReaderSdk): string[] {
     : ordered;
 }
 
-/** Python's `get_property_type`: `ChildList`, `Child` or `Action`, by the `$ref` a property's schema holds. */
+/**
+ * Python's `_is_flattened_action`: an object schema whose one property,
+ * required, is `event` or `functionCall`, itself an object, a reference or a
+ * combinator.
+ */
+function isFlattenedAction(schema: Schema): boolean {
+  if (schema.type !== undefined && schema.type !== null && schema.type !== 'object') return false;
+  const props = schema.properties;
+  if (!isSchema(props) || !Array.isArray(schema.required)) return false;
+  const keys = Object.keys(props);
+  if (keys.length !== 1 || (keys[0] !== 'event' && keys[0] !== 'functionCall')) return false;
+  const sub = props[keys[0]];
+  return (
+    schema.required.includes(keys[0]) &&
+    isSchema(sub) &&
+    ('$ref' in sub ||
+      sub.type === 'object' ||
+      isSchema(sub.properties) ||
+      'allOf' in sub ||
+      'oneOf' in sub ||
+      'anyOf' in sub)
+  );
+}
+
+/**
+ * Python's `get_property_type`: `ChildList`, `Child` or `Action`, by the
+ * `$ref` a property's schema holds, a flattened action an `Action`.
+ */
 function refKindOf(schema: unknown): 'ChildList' | 'Child' | 'Action' | undefined {
   if (!isSchema(schema)) return undefined;
   if (typeof schema.$ref === 'string') {
@@ -359,6 +423,7 @@ function refKindOf(schema: unknown): 'ChildList' | 'Child' | 'Action' | undefine
     if (schema.$ref.includes('Child') || schema.$ref.includes('ComponentId')) return 'Child';
     if (schema.$ref.includes('Action')) return 'Action';
   }
+  if (isFlattenedAction(schema)) return 'Action';
   for (const key of ['oneOf', 'anyOf', 'allOf']) {
     const subs = schema[key];
     if (!Array.isArray(subs)) continue;

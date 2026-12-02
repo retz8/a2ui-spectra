@@ -170,6 +170,42 @@
         "component"
       ]
     },
+    "Crate": {
+      "type": "object",
+      "description": "A crate whose accessibility, metadata extensions and check rules refer to the common types through the catalog's own $defs: accessibility and metadata before its child, an array of check rules under its own name, rules, between its child and an untyped extra.",
+      "properties": {
+        "component": {
+          "const": "Crate"
+        },
+        "accessibility": {
+          "$ref": "#/$defs/AccessibilityAttributes"
+        },
+        "metadata": {
+          "properties": {
+            "extensions": {
+              "$ref": "#/$defs/Extensions"
+            }
+          },
+          "additionalProperties": false
+        },
+        "child": {
+          "$ref": "common_types.json#/$defs/ComponentId"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CheckRule"
+          }
+        },
+        "extra": {},
+        "footer": {
+          "$ref": "common_types.json#/$defs/ComponentId"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    },
     "Shelf": {
       "type": "object",
       "description": "A shelf with a property of its own schema beside the allOf entry that declares component.",
@@ -285,6 +321,9 @@
           "$ref": "#/components/Gate"
         },
         {
+          "$ref": "#/components/Crate"
+        },
+        {
           "$ref": "#/components/Shelf"
         },
         {
@@ -300,6 +339,15 @@
     },
     "anyFunction": {
       "not": {}
+    },
+    "AccessibilityAttributes": {
+      "$ref": "common_types.json#/$defs/AccessibilityAttributes"
+    },
+    "Extensions": {
+      "$ref": "common_types.json#/$defs/Extensions"
+    },
+    "CheckRule": {
+      "$ref": "common_types.json#/$defs/CheckRule"
     }
   }
 }
