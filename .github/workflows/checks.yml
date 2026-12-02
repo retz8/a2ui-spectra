@@ -86,7 +86,8 @@ jobs:
     name: The wrappers' floor run
     runs-on: ubuntu-24.04
     env:
-      # uv takes the lowest version each manifest admits: the Python wrapper's floors.
+      # uv takes the lowest version each manifest admits; the Python wrapper's floors themselves
+      # are held as constraints by `wrapper_floors.mjs hold`.
       UV_RESOLUTION: lowest-direct
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

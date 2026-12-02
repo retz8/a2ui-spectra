@@ -8,8 +8,10 @@
 //
 // `hold` holds the TypeScript wrapper's packages at their floors: a root `resolutions` entry for
 // each of its OpenTelemetry dependencies, and its peer's floor as the `@opentelemetry/api` the
-// wrapper and the TypeScript driver install. The Python wrapper's floors are held by uv itself,
-// under `UV_RESOLUTION=lowest-direct`, which takes the lowest version each manifest admits.
+// wrapper and the TypeScript driver install. It holds the Python wrapper's at theirs as uv
+// constraints, `constraint-dependencies` in the root `pyproject.toml`: under
+// `UV_RESOLUTION=lowest-direct` alone uv takes the highest of every other package first, and one
+// of those can require more than a floor.
 //
 // `check` fails unless what is installed is each floor, in `node_modules` and in the Python
 // environment, and prints them.
@@ -20,6 +22,7 @@ import {readFileSync, writeFileSync} from 'node:fs';
 const WRAPPER = 'typescript/instrumentation/package.json';
 const DRIVER = 'conformance/wrapper_driver/typescript/package.json';
 const PYTHON_WRAPPER = 'python/a2ui_spectra_instrumentation/pyproject.toml';
+const PYTHON_ROOT = 'pyproject.toml';
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const writeJson = (path, value) => writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
@@ -65,7 +68,19 @@ function hold() {
     }
     writeJson(path, manifest);
   }
-  for (const {name, floor} of [...dependencies, ...peers]) console.log(`held: ${name} ${floor}`);
+  const python = pythonFloors();
+  const pythonRoot = readFileSync(PYTHON_ROOT, 'utf8');
+  if (!/^\[tool\.uv\]$/m.test(pythonRoot) || /^constraint-dependencies\b/m.test(pythonRoot)) {
+    throw new Error(`${PYTHON_ROOT} has no [tool.uv] table, or states constraints of its own.`);
+  }
+  const constraints = python.map(({name, floor}) => `"${name}==${floor}"`).join(', ');
+  writeFileSync(
+    PYTHON_ROOT,
+    pythonRoot.replace(/^\[tool\.uv\]$/m, `[tool.uv]\nconstraint-dependencies = [${constraints}]`),
+  );
+  for (const {name, floor} of [...dependencies, ...peers, ...python]) {
+    console.log(`held: ${name} ${floor}`);
+  }
 }
 
 function check() {
