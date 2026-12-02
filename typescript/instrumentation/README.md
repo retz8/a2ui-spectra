@@ -48,7 +48,7 @@ The wrapper uses your agent's tracer provider when it has one, and starts one ex
 
 | Package                                   | Range             | Tested at                                        |
 | ----------------------------------------- | ----------------- | ------------------------------------------------ |
-| `@a2ui/agent`                             | `>=0.1.0`         | 0.1.0, upstream's main at `7a776e7a4`, and 0.2.1 |
+| `@a2ui/agent`                             | `>=0.1.0`         | 0.1.0, upstream's main at `90f4a8cc2`, and 0.3.0 |
 | `@opentelemetry/api`, the peer            | `>=1.3.0 <1.10.0` | 1.3.0 and 1.9.1                                  |
 | `@opentelemetry/instrumentation`          | `^0.223.0`        | 0.223.0 and 0.223.2                              |
 | `@opentelemetry/exporter-trace-otlp-http` | `^0.223.0`        | 0.223.0 and 0.223.2                              |

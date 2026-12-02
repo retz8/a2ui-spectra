@@ -48,7 +48,7 @@ The package's public names are `instrument()`; `uninstrument()`, which removes e
 
 | Package                                                                            | Range            | Tested at                                          |
 | ---------------------------------------------------------------------------------- | ---------------- | -------------------------------------------------- |
-| `a2ui-agent-sdk`                                                                   | `>=0.11.0`       | 0.11.0, upstream's main at `7a776e7a4`, and 0.12.1 |
+| `a2ui-agent-sdk`                                                                   | `>=0.11.0`       | 0.11.0, upstream's main at `90f4a8cc2`, and 0.13.0 |
 | `a2ui-adk`, for `SendA2uiToClientToolset`                                          | its API at 0.3.0 | 0.3.0                                              |
 | `opentelemetry-api`, `opentelemetry-sdk`, `opentelemetry-exporter-otlp-proto-http` | `>=1.39.0,<2`    | 1.39.0 and 1.45.2                                  |
 | `opentelemetry-instrumentation`                                                    | `>=0.60b0`       | 0.60b0 and 0.66b2                                  |

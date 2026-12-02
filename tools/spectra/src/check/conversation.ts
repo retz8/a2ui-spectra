@@ -268,13 +268,13 @@ function carrierKey(surfaceId: string, componentId: string): string {
 
 /**
  * The most components Spectra reads in one message. Web core's message
- * schema, on the `zod` release web core 0.16.1 takes, collects every failure
+ * schema, on the `zod` release web core 0.17.0 takes, collects every failure
  * of every failing element of a `components` list with no cap
  * (GHSA-mrhx-c7xc-m3w5), so a message of a million failing components takes
- * it to 1.5 GB and 8 s. Measured on web core 0.16.1: 10,000 failing
- * components cost about 110 ms and 150 MB. The largest list in the samples
- * and the conformance data holds 34. The viewer's replay holds the same cap,
- * in `model/replay.ts`.
+ * it to 1.5 GB and 8 s. Measured on web core 0.16.1, on the same `zod`
+ * release: 10,000 failing components cost about 110 ms and 150 MB. The
+ * largest list in the samples and the conformance data holds 34. The
+ * viewer's replay holds the same cap, in `model/replay.ts`.
  */
 export const MAX_COMPONENTS = 10_000;
 

@@ -6,6 +6,7 @@ Each is checked per distribution.
 from __future__ import annotations
 
 import importlib
+import importlib.metadata
 import logging
 import sys
 from collections.abc import Callable
@@ -150,7 +151,8 @@ def test_a_missing_toolset_name_skips_the_toolset_naming_its_own_release(
     [line] = support.lines(caplog)
     assert line.levelno == logging.WARNING
     message = line.getMessage()
-    assert "left a2ui-adk 0.3.0 unpatched" in message
+    installed = importlib.metadata.version("a2ui-adk")
+    assert f"left a2ui-adk {installed} unpatched" in message
     assert "send_a2ui_to_client_toolset.validate_payload is missing" in message
     assert message.endswith(
         "it was written against a2ui-adk 0.3.0, upstream's release of 2026-11-10"

@@ -209,6 +209,12 @@ describe('the schema check', () => {
     };
     const result = checkSchema(turnOf([[a2ui(v0_9), a2ui(theme)]]));
     assert.deepEqual(result?.findings, []);
+    const v0_9_1 = [v0_9, theme].map(message => ({...message, version: 'v0.9.1'}));
+    assert.deepEqual(checkSchema(turnOf([v0_9_1.map(a2ui)])), {
+      protocolVersion: 'v0.9.1',
+      passed: true,
+      findings: [],
+    });
     assert.deepEqual(checkSchema(turnOf([[a2ui(v1_0)]]))?.findings, []);
   });
 

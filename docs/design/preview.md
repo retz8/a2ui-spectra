@@ -328,7 +328,7 @@ The viewer sends a page a render only when the surface or its list changes. Sele
 
 The events a processor's surfaces report through are four: an action with its surface's data model, a surface's data model as it is created and whenever it changes, an error web core reported, and a component that failed to draw.
 
-**The web core part.** `a2ui-spectra-preview/web-core` is what every web adapter does with web core's message processor, whichever framework draws its surfaces. For this part the core's package takes `@a2ui/web_core` as a peer dependency, `^0.16.1`; the core's main entry does not import it. Its `startWebPreviewPage` runs `startPreviewPage` for a web adapter, which gives it only its catalogs, the viewer's origin, the host's processor options, the making of its processor and the drawing of a surface:
+**The web core part.** `a2ui-spectra-preview/web-core` is what every web adapter does with web core's message processor, whichever framework draws its surfaces. For this part the core's package takes `@a2ui/web_core` as a peer dependency, `^0.17.0`; the core's main entry does not import it. Its `startWebPreviewPage` runs `startPreviewPage` for a web adapter, which gives it only its catalogs, the viewer's origin, the host's processor options, the making of its processor and the drawing of a surface:
 
 - **The carrier.** It runs the page over `postMessage` with the origin rules above, and takes the window's error events as the errors outside any component.
 - **The processor.** For each processor the core asks for, the adapter makes one with the inputs it is handed: the action handler, which reports each action with its surface's data model at that moment; the processor's options; and where a component of the adapter's own framework that throws is reported. The processor is then watched: each surface it creates reports the errors web core sends through its error channel, and its data model as it appears and whenever the agent's messages or typing change it.
@@ -364,11 +364,11 @@ Each adapter takes its framework and upstream's packages as peer dependencies, s
 
 | Adapter                        | Upstream renderer         | Web core                   | Framework                                                                    |
 | ------------------------------ | ------------------------- | -------------------------- | ---------------------------------------------------------------------------- |
-| `a2ui-spectra-preview-react`   | `@a2ui/react` `^0.16.1`   | `@a2ui/web_core` `^0.16.1` | `react` and `react-dom` `^18.0.0 \|\| ^19.0.0`                               |
-| `a2ui-spectra-preview-lit`     | `@a2ui/lit` `^0.16.0`     | `@a2ui/web_core` `^0.16.1` | `lit` `^3.3.3`                                                               |
-| `a2ui-spectra-preview-angular` | `@a2ui/angular` `^0.16.0` | `@a2ui/web_core` `^0.16.1` | `@angular/common`, `@angular/core` and `@angular/platform-browser` `^22.2.3` |
+| `a2ui-spectra-preview-react`   | `@a2ui/react` `^0.17.0`   | `@a2ui/web_core` `^0.17.0` | `react` and `react-dom` `^18.0.0 \|\| ^19.0.0`                               |
+| `a2ui-spectra-preview-lit`     | `@a2ui/lit` `^0.17.0`     | `@a2ui/web_core` `^0.17.0` | `lit` `^3.3.3`                                                               |
+| `a2ui-spectra-preview-angular` | `@a2ui/angular` `^0.17.0` | `@a2ui/web_core` `^0.17.0` | `@angular/common`, `@angular/core` and `@angular/platform-browser` `^22.2.3` |
 
-Inside these ranges, a Spectra release supports the pin's main and the published releases it was tested on; the floors are the low ends of the ranges. The published renderers, `@a2ui/react` 0.16.1, `@a2ui/lit` 0.16.0 and `@a2ui/angular` 0.16.0 on `@a2ui/web_core` 0.16.1, read both forms of a v1.0 component's envelope keys, and refuse a component carrying both forms of one key; a page on them reports that refusal in the renderer's own words, as a refused message. Which release reads which form is in the root README's [What Spectra supports](../../README.md#what-spectra-supports), and how Spectra itself judges the two forms in [the checks doc](checks.md).
+Inside these ranges, a Spectra release supports the pin's main and the published releases it was tested on; the floors are the low ends of the ranges. The published renderers, `@a2ui/react`, `@a2ui/lit` and `@a2ui/angular` 0.17.0 on `@a2ui/web_core` 0.17.0, read both forms of a v1.0 component's envelope keys, and refuse a component carrying both forms of one key; a page on them reports that refusal in the renderer's own words, as a refused message. Which release reads which form is in the root README's [What Spectra supports](../../README.md#what-spectra-supports), and how Spectra itself judges the two forms in [the checks doc](checks.md).
 
 ### The built-in page
 

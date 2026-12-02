@@ -5,10 +5,10 @@ description = "The wrapper capture suite's Python driver"
 requires-python = ">=3.10"
 # Upstream's packages from PyPI.
 dependencies = [
-  "a2ui-a2a==0.4.0",
-  "a2ui-adk==0.3.0",
-  "a2ui-agent-sdk==0.12.1",
-  "a2ui-core==0.7.1",
+  "a2ui-a2a==0.5.0",
+  "a2ui-adk==0.4.0",
+  "a2ui-agent-sdk==0.13.0",
+  "a2ui-core==0.8.0",
   "a2ui-spectra-instrumentation",
 ]
 
