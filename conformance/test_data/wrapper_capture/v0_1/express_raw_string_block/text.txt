@@ -1,0 +1,9 @@
+Here is the folder card.
+<a2ui>
+surface("folder_card")
+
+root = Column([pathText, noteText])
+pathText = Text(r"C:\Temp\")
+noteText = Text("Saved under </a2ui> once")
+</a2ui>
+Done.

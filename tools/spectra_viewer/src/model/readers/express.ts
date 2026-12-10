@@ -116,6 +116,7 @@ export function expressCompileBlocks(text: string): Block[] {
   return kept.map(([start, end]) => ({start, end, final: true}));
 }
 
+/** TypeScript's block lexer, which a whole text's parse goes through: no raw strings. */
 export const EXPRESS_BLOCKS: BlockConfig = {
   openTag: openTagOf('a2ui'),
   closeTag: closeTagOf('a2ui'),
@@ -123,6 +124,23 @@ export const EXPRESS_BLOCKS: BlockConfig = {
   lineComments: ['#', '//', '--'],
   blockComments: [['/*', '*/']],
   payloadStart: EXPRESS_PAYLOAD_START,
+};
+
+const RAW_PREFIXES: ReadonlySet<string> = new Set(['r', 'R']);
+
+/**
+ * Python's block lexer and Express stream: raw strings, `r` or `R` before
+ * the quote, unless the character before it continues an identifier.
+ */
+export const EXPRESS_BLOCKS_PYTHON: BlockConfig = {
+  ...EXPRESS_BLOCKS,
+  rawStrings: {prefixes: RAW_PREFIXES, continuesIdentifier: ch => /^\p{XID_Continue}$/u.test(ch)},
+};
+
+/** TypeScript's Express stream: raw strings, the character before the prefix judged in ASCII. */
+export const EXPRESS_BLOCKS_TYPESCRIPT_STREAM: BlockConfig = {
+  ...EXPRESS_BLOCKS,
+  rawStrings: {prefixes: RAW_PREFIXES, continuesIdentifier: ch => /^[a-zA-Z0-9_]$/.test(ch)},
 };
 
 type TokenKind = 'ident' | 'path' | 'string' | 'number' | 'check' | 'punct';
@@ -229,8 +247,9 @@ function tokenize(text: string, start: number, end: number): {tokens: Token[]; s
       i = close + 2;
       continue;
     }
-    if (ch === '"' || (ch === 'r' && text[i + 1] === '"')) {
-      const raw = ch === 'r';
+    // The grammar's raw strings open with `r` or `R`.
+    if (ch === '"' || ((ch === 'r' || ch === 'R') && text[i + 1] === '"')) {
+      const raw = ch !== '"';
       const open = raw ? i + 1 : i;
       const triple = text.startsWith('"""', open);
       let j = open + (triple ? 3 : 1);

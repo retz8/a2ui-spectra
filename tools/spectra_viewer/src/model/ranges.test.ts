@@ -199,6 +199,31 @@ describe('the readers on hand-written texts', () => {
     );
   });
 
+  it("ends an Express block as each SDK's block lexer does around a raw string that ends in a backslash", () => {
+    const input =
+      '<a2ui>\nroot = Column([a, b])\na = Text(r"C:\\")\nb = Text("x </a2ui> y")\n</a2ui>';
+    const ids = (options: Parameters<typeof readRanges>[2]) =>
+      readRanges(input, 'express', options).ranges.map(r => r.componentId);
+    // Python's lexer reads the raw string, so the close tag in `b`'s string does not end the block.
+    assert.deepEqual(ids({catalog: CATALOG}), ['root', 'a', 'b']);
+    // TypeScript's lexer reads the backslash as an escape; its stream reads the raw string.
+    const typescript: ReaderCatalog = {...CATALOG, sdk: 'typescript'};
+    const whole = readRanges(input, 'express', {catalog: typescript});
+    assert.deepEqual(
+      whole.ranges.map(r => r.componentId),
+      ['root', 'a'],
+    );
+    assert.equal(whole.stoppedAt, input.indexOf('"x'));
+    assert.deepEqual(ids({catalog: typescript, streamed: true}), ['root', 'a', 'b']);
+  });
+
+  it('reads an Express raw string opened with `R`', () => {
+    const input = 'root = Text(R"a\\b")';
+    assert.deepEqual(readRanges(input, 'express', {wrapped: false, catalog: CATALOG}), {
+      ranges: [{surfaceId: 'default_surface', componentId: 'root', start: 0, end: input.length}],
+    });
+  });
+
   it('keeps the components read before a Direct JSON text breaks off, and says where it stopped', () => {
     const input =
       '<a2ui-json>\n[{"version":"1.0","createSurface":{"surfaceId":"s","components":[' +

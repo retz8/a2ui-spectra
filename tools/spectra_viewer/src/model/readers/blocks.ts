@@ -1,7 +1,8 @@
 /**
  * The blocks of a format in a model's reply, found as the pinned agent
  * SDKs' block lexers find them: between the format's open and close tags,
- * a close tag inside a string literal or a block comment not counting; the
+ * a close tag inside a string literal, a raw one where the lexer reads raw
+ * strings, or a block comment not counting; the
  * rest of the text one unfinished block when the close tag never comes; and
  * at most one block recovered when a close tag appears with no open tag
  * before it, a fenced body or a line that starts a payload. Each block's
@@ -22,6 +23,25 @@ export interface BlockConfig {
   blockComments: readonly [string, string][];
   /** Matches, at a line's start, the first line of a payload with no tags around it. */
   payloadStart: RegExp;
+  /** The raw strings the lexer reads, in which a backslash escapes nothing; none when absent. */
+  rawStrings?: RawStrings;
+}
+
+export interface RawStrings {
+  /** The one-character prefixes that open a raw string before a string's opening character. */
+  prefixes: ReadonlySet<string>;
+  /** Whether a character before a prefix makes the prefix part of an identifier, not a raw string. */
+  continuesIdentifier: (ch: string) => boolean;
+}
+
+/** The character that ends just before an offset, a surrogate pair whole. */
+function charBefore(text: string, at: number): string {
+  const low = text.charCodeAt(at - 1);
+  if (at >= 2 && low >= 0xdc00 && low <= 0xdfff) {
+    const high = text.charCodeAt(at - 2);
+    if (high >= 0xd800 && high <= 0xdbff) return text.slice(at - 2, at);
+  }
+  return text[at - 1];
 }
 
 export interface Block {
@@ -108,12 +128,24 @@ function scanBlock(
   let state: 'code' | 'string' | 'comment' | 'blockComment' = 'code';
   let delimiter = '';
   let triple = false;
+  let raw = false;
   let blockClose = '';
   while (i < end) {
     if (state === 'code') {
       const close = matchAt(config.closeTag, text, i);
       if (close !== null) return [i, close.index + close[0].length];
-      const ch = text[i];
+      let ch = text[i];
+      const rawStrings = config.rawStrings;
+      raw =
+        rawStrings !== undefined &&
+        rawStrings.prefixes.has(ch) &&
+        i + 1 < end &&
+        config.strings.has(text[i + 1]) &&
+        (i === start || !rawStrings.continuesIdentifier(charBefore(text, i)));
+      if (raw) {
+        i += 1;
+        ch = text[i];
+      }
       if (config.strings.has(ch)) {
         if (i + 2 < end && text.slice(i, i + 3) === ch.repeat(3)) {
           delimiter = ch.repeat(3);
@@ -144,7 +176,7 @@ function scanBlock(
       continue;
     }
     if (state === 'string') {
-      if (text[i] === '\\') {
+      if (!raw && text[i] === '\\') {
         i += 2;
         continue;
       }
