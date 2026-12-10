@@ -54,11 +54,11 @@ The sample catalog app in [`samples/preview/react/`](../../../samples/preview/re
 
 ## What it supports
 
-| Package              | Range                  | Tested at                                  |
-| -------------------- | ---------------------- | ------------------------------------------ |
-| `@a2ui/react`        | `^0.17.0`              | upstream's main at `90f4a8cc2`, and 0.17.0 |
-| `@a2ui/web_core`     | `^0.17.0`              | upstream's main at `90f4a8cc2`, and 0.17.0 |
-| `react`, `react-dom` | `^18.0.0 \|\| ^19.0.0` | 19.3.1                                     |
+| Package              | Range                  | Tested at |
+| -------------------- | ---------------------- | --------- |
+| `@a2ui/react`        | `^0.17.0`              | 0.17.0    |
+| `@a2ui/web_core`     | `^0.17.0`              | 0.17.0    |
+| `react`, `react-dom` | `^18.0.0 \|\| ^19.0.0` | 19.3.1    |
 
 The published releases read a v1.0 component's envelope keys in both forms. See [What Spectra supports](../../../README.md#what-spectra-supports).
 

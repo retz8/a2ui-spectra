@@ -51,7 +51,7 @@ The surface is drawn by a preview page, the config's or Spectra's built-in one, 
 
 ## One turn in the viewer, end to end
 
-The restaurant finder runs under `a2ui-spectra run`, with the Python wrapper switched on. You send "Top 3 Chinese restaurants in New York" from the message box. The turn ends on the agent's own retry, and the page lands on it:
+The restaurant finder, as it was before upstream's #4453, runs under `a2ui-spectra run`, with the Python wrapper switched on. You send "Top 3 Chinese restaurants in New York" from the message box. The turn ends on the agent's own retry, and the page lands on it:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/viewer-dark.png">

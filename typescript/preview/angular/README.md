@@ -59,11 +59,11 @@ The sample catalog app in [`samples/preview/angular/`](../../../samples/preview/
 
 ## What it supports
 
-| Package                                        | Range     | Tested at                                  |
-| ---------------------------------------------- | --------- | ------------------------------------------ |
-| `@a2ui/angular`                                | `^0.17.0` | upstream's main at `90f4a8cc2`, and 0.17.0 |
-| `@a2ui/web_core`                               | `^0.17.0` | upstream's main at `90f4a8cc2`, and 0.17.0 |
-| `@angular/core` and the other Angular packages | `^22.2.3` | 22.3.0                                     |
+| Package                                        | Range     | Tested at |
+| ---------------------------------------------- | --------- | --------- |
+| `@a2ui/angular`                                | `^0.17.0` | 0.17.0    |
+| `@a2ui/web_core`                               | `^0.17.0` | 0.17.0    |
+| `@angular/core` and the other Angular packages | `^22.2.3` | 22.3.0    |
 
 The published releases read a v1.0 component's envelope keys in both forms. See [What Spectra supports](../../../README.md#what-spectra-supports).
 

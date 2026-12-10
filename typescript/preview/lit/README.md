@@ -51,11 +51,11 @@ The sample catalog app in [`samples/preview/lit/`](../../../samples/preview/lit/
 
 ## What it supports
 
-| Package          | Range     | Tested at                                  |
-| ---------------- | --------- | ------------------------------------------ |
-| `@a2ui/lit`      | `^0.17.0` | upstream's main at `90f4a8cc2`, and 0.17.0 |
-| `@a2ui/web_core` | `^0.17.0` | upstream's main at `90f4a8cc2`, and 0.17.0 |
-| `lit`            | `^3.3.3`  | 3.3.3                                      |
+| Package          | Range     | Tested at |
+| ---------------- | --------- | --------- |
+| `@a2ui/lit`      | `^0.17.0` | 0.17.0    |
+| `@a2ui/web_core` | `^0.17.0` | 0.17.0    |
+| `lit`            | `^3.3.3`  | 3.3.3     |
 
 The published releases read a v1.0 component's envelope keys in both forms. See [What Spectra supports](../../../README.md#what-spectra-supports).
 
