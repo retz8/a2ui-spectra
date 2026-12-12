@@ -42,7 +42,7 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 <sub>The same turn, closed. Spectra opens it on its one problem, a parse the SDK stopped, linked to the model reply it read and the call that retried it.</sub>
 
-- **See inside the turn.** The exact model request, tokens and cost, every tool call, the raw text and which part of it became which component, and the surface, step by step.
+- **See inside the turn.** The exact model request, tokens and cost, every tool call, the raw text, and the surface, step by step.
 - **Catch mistakes.** Each response is checked against its schema and catalog: unknown components, child ids that point nowhere, loops, bindings the data model never fills.
 - **Press the buttons.** The live preview shows the exact action event your agent would receive, and can send it as the next turn.
 - **Replay for free.** Save any turn as a fixture, a JSON file in your repo, and replay it like Ruby's VCR, every model and tool call answered from the record. After a prompt edit, the model is called only from where the request changed. In CI, `a2ui-spectra test` replays them all.
@@ -50,12 +50,12 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 **Start with nothing added to your agent.** Each addition shows more:
 
-| Add                                                                                        | And get                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Nothing**                                                                                | **Every turn, step by step**, with each model call's tokens and cost; the turn's **checks**; a **live preview** drawn with the basic catalog; **replay** of any saved turn |
-| A [config file](tools/spectra/README.md#the-config-file)                                   | **Checks against your own catalog**, and **your tool calls recorded**                                                                                                      |
-| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | **A view inside the agent SDK**, where the model's text becomes your UI: which text became which component, parse errors and their retries; your framework's spans         |
-| A [preview page](#preview-your-own-catalog) in your catalog's app                          | **A live preview drawn with your own components** and your own renderer                                                                                                    |
+| Add                                                                                        | And get                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Nothing**                                                                                | **Everything above**, on the basic catalog, without your tool calls                                                                                                |
+| A [config file](tools/spectra/README.md#the-config-file)                                   | **Checks against your own catalog**, and **your tool calls recorded**                                                                                              |
+| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | **A view inside the agent SDK**, where the model's text becomes your UI: which text became which component, parse errors and their retries; your framework's spans |
+| A [preview page](#preview-your-own-catalog) in your catalog's app                          | **A live preview drawn with your own components** and your own renderer                                                                                            |
 
 ## Install
 
