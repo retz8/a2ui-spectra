@@ -50,12 +50,12 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 **Start with nothing added to your agent.** Each addition shows more:
 
-| Add                                                                                        | And see                                                                                                   |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| **Nothing**                                                                                | **Every turn**, its checks, the basic catalog's preview, model calls with tokens and cost, and **replay** |
-| A [config file](tools/spectra/README.md#the-config-file)                                   | **Your own catalog's checks**, and your tool calls recorded                                               |
-| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | **The A2UI step**: raw text to components, retries, parse errors; your framework's spans                  |
-| A [preview adapter](#preview-your-own-catalog) on your catalog's dev server                | **Your own components**, drawn by your own renderer                                                       |
+| Add                                                                                        | And get                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nothing**                                                                                | **Every turn, step by step**, with each model call's tokens and cost; the turn's **checks**; a **live preview** drawn with the basic catalog; **replay** of any saved turn |
+| A [config file](tools/spectra/README.md#the-config-file)                                   | **Checks against your own catalog**, and **your tool calls recorded**                                                                                                      |
+| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | **A view inside the agent SDK**, where the model's text becomes your UI: which text became which component, parse errors and their retries; your framework's spans         |
+| A [preview page](#preview-your-own-catalog) in your catalog's app                          | **A live preview drawn with your own components** and your own renderer                                                                                                    |
 
 ## Install
 
