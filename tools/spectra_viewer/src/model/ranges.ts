@@ -9,13 +9,7 @@ import {type Block, type BlockConfig, blocksOf} from './readers/blocks.ts';
 import {DIRECT_JSON_BLOCKS, readDirectJsonBlock} from './readers/direct_json.ts';
 import {ATOM_BLOCKS, readAtomBlock} from './readers/atom.ts';
 import {ELEMENTAL_BLOCKS, readElementalBlock} from './readers/elemental.ts';
-import {
-  EXPRESS_BLOCKS,
-  EXPRESS_BLOCKS_PYTHON,
-  EXPRESS_BLOCKS_TYPESCRIPT_STREAM,
-  expressCompileBlocks,
-  readExpressBlock,
-} from './readers/express.ts';
+import {EXPRESS_BLOCKS, expressCompileBlocks, readExpressBlock} from './readers/express.ts';
 import {ANY_CATALOG, type BlockReader, type ReaderCatalog} from './readers/reading.ts';
 
 import type {ComponentRange, InferenceFormat} from './record.ts';
@@ -53,8 +47,6 @@ export interface ReadOptions {
   messages?: readonly unknown[];
   /** What the reader knows of the catalogs; without it, a capitalised name is a component. */
   catalog?: ReaderCatalog;
-  /** Whether the input arrived through a stream, whose block scanner is the SDK's stream's. */
-  streamed?: boolean;
 }
 
 /**
@@ -85,20 +77,6 @@ const BLOCKS: Record<InferenceFormat, BlockConfig> = {
   elemental: ELEMENTAL_BLOCKS,
   atom: ATOM_BLOCKS,
 };
-
-/**
- * The block lexer a parse's blocks are found by: Express's depends on the
- * SDK, and in TypeScript on whether the text came through a stream.
- */
-function blockConfigOf(
-  format: InferenceFormat,
-  catalog: ReaderCatalog,
-  streamed: boolean,
-): BlockConfig {
-  if (format !== 'express') return BLOCKS[format];
-  if (catalog.sdk === 'python') return EXPRESS_BLOCKS_PYTHON;
-  return streamed ? EXPRESS_BLOCKS_TYPESCRIPT_STREAM : EXPRESS_BLOCKS;
-}
 
 const READERS: Record<InferenceFormat, BlockReader> = {
   direct_json: readDirectJsonBlock,
@@ -136,9 +114,9 @@ export function readRanges(
   format: InferenceFormat,
   options: ReadOptions = {},
 ): Reading {
-  const {wrapped = true, messages = [], catalog = ANY_CATALOG, streamed = false} = options;
+  const {wrapped = true, messages = [], catalog = ANY_CATALOG} = options;
   const blocks: Block[] = wrapped
-    ? blocksOf(input, blockConfigOf(format, catalog, streamed))
+    ? blocksOf(input, BLOCKS[format])
     : format === 'express'
       ? expressCompileBlocks(input)
       : [{start: 0, end: input.length, final: true}];
@@ -191,7 +169,6 @@ export function rangesOfParse(
   const messages = attributes['a2ui.parse.messages'];
   return readRanges(input, format as InferenceFormat, {
     wrapped: isWrappedParse(attributes),
-    streamed: attributes['a2ui.parse.entry_point'] === 'open_stream',
     ...(Array.isArray(messages) && {messages}),
     ...(catalog !== undefined && {catalog}),
   });

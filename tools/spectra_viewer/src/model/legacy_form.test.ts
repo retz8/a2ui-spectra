@@ -236,7 +236,7 @@ describe('the legacy form', () => {
     ]);
     assert.deepEqual(text(1, ['checks', 'accessibility']), [
       '1 component carries bare envelope keys, the legacy form: checks, accessibility',
-      'The v1.0 form is @checks, @accessibility. The bare keys are accepted during upstream’s transition.',
+      'The v1.0 form is @checks, @accessibility. The bare keys are accepted during upstream’s transition. Upstream’s renderers ignore a bare accessibility on v1.0, so its accessibility attributes are not applied.',
     ]);
     assert.deepEqual(text(3, ['checks']), [
       '3 components carry a bare envelope key, the legacy form: checks',

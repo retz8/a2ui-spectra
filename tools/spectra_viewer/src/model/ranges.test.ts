@@ -3,6 +3,8 @@ import {describe, it} from 'node:test';
 
 import {heldCatalogs, wrapperCaptureRecords} from '../testing/recordings.ts';
 import {readerCatalogOf} from './a2ui_step.ts';
+import {blocksOf} from './readers/blocks.ts';
+import {EXPRESS_BLOCKS} from './readers/express.ts';
 import type {ReaderCatalog} from './readers/reading.ts';
 import {
   type ComponentRange,
@@ -199,22 +201,23 @@ describe('the readers on hand-written texts', () => {
     );
   });
 
-  it("ends an Express block as each SDK's block lexer does around a raw string that ends in a backslash", () => {
+  it("ends an Express block as the SDKs' block lexer does around a raw string that ends in a backslash", () => {
     const input =
       '<a2ui>\nroot = Column([a, b])\na = Text(r"C:\\")\nb = Text("x </a2ui> y")\n</a2ui>';
-    const ids = (options: Parameters<typeof readRanges>[2]) =>
-      readRanges(input, 'express', options).ranges.map(r => r.componentId);
-    // Python's lexer reads the raw string, so the close tag in `b`'s string does not end the block.
-    assert.deepEqual(ids({catalog: CATALOG}), ['root', 'a', 'b']);
-    // TypeScript's lexer reads the backslash as an escape; its stream reads the raw string.
-    const typescript: ReaderCatalog = {...CATALOG, sdk: 'typescript'};
-    const whole = readRanges(input, 'express', {catalog: typescript});
+    const ids = (catalog: ReaderCatalog) =>
+      readRanges(input, 'express', {catalog}).ranges.map(r => r.componentId);
+    // Both SDKs' lexers read the raw string, so the close tag in `b`'s string does not end the block.
+    assert.deepEqual(ids(CATALOG), ['root', 'a', 'b']);
+    assert.deepEqual(ids({...CATALOG, sdk: 'typescript'}), ['root', 'a', 'b']);
+  });
+
+  it('takes a raw string prefix after a letter outside ASCII for part of an identifier', () => {
+    const text = '<a2ui>\na = f(éR"C:\\")\nb = Text("x </a2ui> y")\n</a2ui>';
+    // `é` continues an identifier, so `"C:\"` is a plain string and the first close tag ends the block.
     assert.deepEqual(
-      whole.ranges.map(r => r.componentId),
-      ['root', 'a'],
+      blocksOf(text, EXPRESS_BLOCKS).map(b => b.end),
+      [text.indexOf(' </a2ui>')],
     );
-    assert.equal(whole.stoppedAt, input.indexOf('"x'));
-    assert.deepEqual(ids({catalog: typescript, streamed: true}), ['root', 'a', 'b']);
   });
 
   it('reads an Express raw string opened with `R`', () => {

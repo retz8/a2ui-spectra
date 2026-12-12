@@ -75,7 +75,7 @@
               }
             ],
             "a2ui.sdk.name": "a2ui-agent-sdk",
-            "a2ui.sdk.version": "0.14.0",
+            "a2ui.sdk.version": "0.14.1",
             "a2ui.received.attributes": {
               "a2ui.event.kind": "parse",
               "a2ui.record.version": "v0.1",
@@ -85,7 +85,7 @@
               "a2ui.parse.catalogs": "[{\"catalogId\":\"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json\",\"protocolVersion\":\"v1.0\"}]",
               "a2ui.parse.messages": "[{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"folder_card\",\"catalogId\":\"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json\",\"components\":[{\"id\":\"root\",\"component\":\"Column\",\"children\":[\"pathText\",\"noteText\"]},{\"id\":\"pathText\",\"component\":\"Text\",\"text\":\"C:\\\\Temp\\\\\"},{\"id\":\"noteText\",\"component\":\"Text\",\"text\":\"Saved under </a2ui> once\"}]}}]",
               "a2ui.sdk.name": "a2ui-agent-sdk",
-              "a2ui.sdk.version": "0.14.0"
+              "a2ui.sdk.version": "0.14.1"
             }
           },
           "status": {

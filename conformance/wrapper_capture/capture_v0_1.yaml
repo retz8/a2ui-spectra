@@ -115,12 +115,10 @@
   expect: "test_data/wrapper_capture/v0_1/express_parse_response_unwrapped/expected.json"
 
 - name: express_raw_string_block
-  description: "An Express reply parsed whole whose raw string ends in a backslash, before a string holding the close tag; Python's block lexer reads the raw string and the block ends at the real close tag, TypeScript's reads the backslash as an escape and ends the block at the close tag inside the second string, which the grammar rejects."
+  description: "An Express reply parsed whole whose raw string ends in a backslash, before a string holding the close tag; both SDKs' block lexers read the raw string, and the block ends at the real close tag."
   action: capture_wrapper
   job: "test_data/wrapper_capture/v0_1/express_raw_string_block/input.json"
-  expect:
-    python: "test_data/wrapper_capture/v0_1/express_raw_string_block/expected_python.json"
-    typescript: "test_data/wrapper_capture/v0_1/express_raw_string_block/expected_typescript.json"
+  expect: "test_data/wrapper_capture/v0_1/express_raw_string_block/expected.json"
 
 - name: direct_json_malformed_block
   description: "A Direct JSON block that is not JSON, rejected by the grammar, with its block range."

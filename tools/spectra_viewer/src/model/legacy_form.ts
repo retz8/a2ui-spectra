@@ -108,7 +108,8 @@ export function legacyKeysOfNode(
 /**
  * The step's detail's two lines, each a lead, the keys in monospace and what
  * follows: the verb follows the number of components and the noun the number
- * of distinct keys.
+ * of distinct keys. A bare `accessibility` adds that upstream's renderers,
+ * from web core 0.18.0, read only `@accessibility` on a v1.0 surface.
  */
 export interface LegacyLines {
   first: {lead: string; keys: string[]};
@@ -125,9 +126,13 @@ export function legacyLinesOf(count: number, keys: readonly string[]): LegacyLin
     second: {
       lead: 'The v1.0 form is ',
       keys: keys.map(key => `@${key}`),
-      after: one
-        ? '. The bare key is accepted during upstream’s transition.'
-        : '. The bare keys are accepted during upstream’s transition.',
+      after:
+        (one
+          ? '. The bare key is accepted during upstream’s transition.'
+          : '. The bare keys are accepted during upstream’s transition.') +
+        (keys.includes('accessibility')
+          ? ' Upstream’s renderers ignore a bare accessibility on v1.0, so its accessibility attributes are not applied.'
+          : ''),
     },
   };
 }

@@ -116,7 +116,13 @@ export function expressCompileBlocks(text: string): Block[] {
   return kept.map(([start, end]) => ({start, end, final: true}));
 }
 
-/** TypeScript's block lexer, which a whole text's parse goes through: no raw strings. */
+const RAW_PREFIXES: ReadonlySet<string> = new Set(['r', 'R']);
+
+/**
+ * The agent SDKs' Express block lexer, in a whole text's parse and in a
+ * stream alike: raw strings, `r` or `R` before the quote, unless the
+ * character before it continues an identifier.
+ */
 export const EXPRESS_BLOCKS: BlockConfig = {
   openTag: openTagOf('a2ui'),
   closeTag: closeTagOf('a2ui'),
@@ -124,23 +130,7 @@ export const EXPRESS_BLOCKS: BlockConfig = {
   lineComments: ['#', '//', '--'],
   blockComments: [['/*', '*/']],
   payloadStart: EXPRESS_PAYLOAD_START,
-};
-
-const RAW_PREFIXES: ReadonlySet<string> = new Set(['r', 'R']);
-
-/**
- * Python's block lexer and Express stream: raw strings, `r` or `R` before
- * the quote, unless the character before it continues an identifier.
- */
-export const EXPRESS_BLOCKS_PYTHON: BlockConfig = {
-  ...EXPRESS_BLOCKS,
   rawStrings: {prefixes: RAW_PREFIXES, continuesIdentifier: ch => /^\p{XID_Continue}$/u.test(ch)},
-};
-
-/** TypeScript's Express stream: raw strings, the character before the prefix judged in ASCII. */
-export const EXPRESS_BLOCKS_TYPESCRIPT_STREAM: BlockConfig = {
-  ...EXPRESS_BLOCKS,
-  rawStrings: {prefixes: RAW_PREFIXES, continuesIdentifier: ch => /^[a-zA-Z0-9_]$/.test(ch)},
 };
 
 type TokenKind = 'ident' | 'path' | 'string' | 'number' | 'check' | 'punct';
