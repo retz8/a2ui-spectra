@@ -147,6 +147,11 @@ The viewer opens in your browser. Send a message from its message box, and the t
 
 > [!TIP]
 > **Model calls through a gateway?** Set the gateway's address variable, such as `OPENAI_BASE_URL`, in the shell you start Spectra from too, not only in the agent's `.env`. Otherwise Spectra's model proxy forwards to the provider's own API.
+>
+> ```sh
+> OPENAI_BASE_URL=https://llm-gateway.example.com/v1 \
+>   a2ui-spectra run --agent-url http://localhost:10002 -- uv run .
+> ```
 
 > [!TIP]
 > **Starting the agent yourself?** Attach to it instead, then set the variables Spectra prints in the agent's shell and restart the agent:
