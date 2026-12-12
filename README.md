@@ -20,7 +20,7 @@
 
 ![A message sent to upstream's Python restaurant finder from Spectra's viewer: the model call, the tool call and the A2UI messages arrive as steps while the surface draws itself in the preview](docs/images/turn.gif)
 
-<sub>Upstream's Python restaurant finder on Gemini, at four times speed.</sub>
+<sub>The Python restaurant finder from upstream, the A2UI repository, on Gemini, at four times speed.</sub>
 
 ## Why
 
@@ -28,7 +28,7 @@ A wrong surface can come from any link in a generative UI turn:
 
 1. **The prompt**, built from your catalog.
 2. **The model**, calling tools and writing the UI.
-3. **The agent SDK**, compiling that text into A2UI messages, and asking the model again when a block fails.
+3. **The agent SDK**, compiling that text into A2UI messages, and asking the model again when a block, a part of the reply that holds UI, fails.
 4. **The renderer**, drawing whatever arrives.
 
 The evidence is scattered across logs, the network and the browser, and every rerun costs a model call. Spectra puts the whole chain on one screen and records it, so it runs again for free.
@@ -37,10 +37,10 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/viewer-dark.png">
-  <img alt="The same turn, closed: Spectra opens it on its one problem, a parse the agent SDK stopped because the block created the surface a second time, with the model reply it read, the call that retried it, and the raw text" src="docs/images/viewer-light.png">
+  <img alt="The same turn, once it has ended: Spectra opens it on its one problem, a parse the agent SDK stopped because the block created the surface a second time, with the model reply it read, the call that retried it, and the raw text" src="docs/images/viewer-light.png">
 </picture>
 
-<sub>The same turn, closed. Spectra opens it on its one problem, a parse the SDK stopped, linked to the model reply it read and the call that retried it.</sub>
+<sub>The same turn, once it has ended. Spectra opens it on its one problem: the agent SDK stopped the parse because the block created the surface a second time. The problem links to the model reply the parse read and the model call that retried it.</sub>
 
 - **See inside the turn.** The exact model request, tokens and cost, every tool call, the raw text, and the surface, step by step.
 - **Catch mistakes.** Each response is checked against its schema and catalog: unknown components, child ids that point nowhere, loops, bindings the data model never fills.
@@ -143,12 +143,26 @@ Through npm or PyPI, put `npx` or `uvx` in front: `npx a2ui-spectra run …`.
 
 The viewer opens in your browser. Send a message from its message box, and the turn arrives step by step. A save in the folder restarts the agent, and Ctrl-C stops both.
 
-A model base address your agent reads from its own `.env`, such as a gateway's, must also be set in the shell you start Spectra from: otherwise the model proxy forwards to the provider's own API, with the key the agent sends. Spectra prints at start where each prefix forwards.
+Spectra sees your agent's model calls through its model proxy. It sets the variables model clients read their base address from, such as `OPENAI_BASE_URL` and `GOOGLE_GEMINI_BASE_URL`, to the proxy, which records each call and forwards it with the key your agent sends. Its first lines say where each one forwards:
 
-**An agent already running:** attach to it, then set the variables Spectra prints in the agent's shell and restart the agent.
+```text
+a2ui-spectra: The model proxy for OPENAI_BASE_URL is at http://127.0.0.1:9822/OPENAI_BASE_URL, forwarding to https://api.openai.com/v1
+```
+
+The proxy forwards to the provider's own API unless the variable is set in the shell you start Spectra from. If your agent reaches the model through a gateway whose address it reads from its own `.env`, set that variable in Spectra's shell too, and the proxy forwards to the gateway.
+
+**An agent you start yourself:** attach to it. Spectra cannot set the agent's variables, so it prints them instead; set them in the agent's shell and restart the agent.
 
 ```sh
 a2ui-spectra attach http://localhost:10002
+```
+
+```text
+a2ui-spectra: To see model and tool calls, set these in the agent's shell and restart it:
+export GOOGLE_GEMINI_BASE_URL=http://127.0.0.1:9822/GOOGLE_GEMINI_BASE_URL  # forwards to https://generativelanguage.googleapis.com
+…
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:9823  # for Spectra's OpenTelemetry receiver
+…
 ```
 
 Every command, option and config setting is in [`tools/spectra/`](tools/spectra/README.md).
@@ -174,11 +188,13 @@ Out of the box, the preview draws the basic catalogs. Add a small page to your c
    }
    ```
 
+   The address is the page's, wherever your catalog's app serves it; `http://localhost:9831/` is the sample catalog app's.
+
 The [sample catalog apps](samples/preview/react/README.md) are full examples, one per renderer.
 
 ## OpenTelemetry instrumentation
 
-Out of the box, Spectra sees what goes in and out of your agent. Add the wrapper to see inside the agent SDK, where the model's text becomes your UI:
+Out of the box, Spectra sees what goes in and out of your agent. Add the wrapper, the `a2ui-spectra-instrumentation` package, to see inside the agent SDK, where the model's text becomes your UI:
 
 - **Which part of the reply became which component**, character by character.
 - **Why a block failed to parse**, and the retry it cost.
