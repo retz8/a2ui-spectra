@@ -226,7 +226,7 @@ Add more as you need it:
 - **A2UI:** v0.9, v0.9.1 and v1.0, upstream's current and previous versions in [`versions.json`](https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json). Not v0.8.
 - **Transport:** A2A 0.3 and A2A 1.0, over JSON-RPC.
 - **Model APIs read in full:** Gemini, OpenAI's Chat Completions and Responses, and Anthropic's Messages. Any other call is recorded raw.
-- **Upstream packages:** the published releases `0.1.0` was tested on: `a2ui-agent-sdk` 0.14.0, with `a2ui-core` 0.9.0 and `a2ui-adk` 0.4.0, the first two released from upstream's main at `09ef3e628` (2026-12-09), Spectra's pin; `@a2ui/agent` 0.3.0; `@a2ui/web_core` 0.17.0, `@a2ui/react` 0.17.0, `@a2ui/lit` 0.17.0 and `@a2ui/angular` 0.17.0, released from upstream's main at `90f4a8cc2` (2026-12-01). Each package's range is in the [wrappers'](#opentelemetry-instrumentation) and the [preview adapters'](#preview-your-own-catalog) READMEs.
+- **Upstream packages:** the published releases `0.1.0` was tested on: `a2ui-agent-sdk` 0.14.1, with `a2ui-core` 0.9.0 and `a2ui-adk` 0.5.0; `@a2ui/agent` 0.4.0; `@a2ui/web_core` 0.18.0, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0, the npm releases cut from upstream's main at `242488183` (2026-12-12), Spectra's pin. Each package's range is in the [wrappers'](#opentelemetry-instrumentation) and the [preview adapters'](#preview-your-own-catalog) READMEs.
 - **OpenTelemetry, for the wrappers:** OpenTelemetry Python 1.x from 1.39.0, and OpenTelemetry JavaScript's 2.x line, not its 3.x yet. Each range is tested at its floor and at its published latest; the ranges are in the [Python](python/a2ui_spectra_instrumentation/README.md#what-it-supports) and [TypeScript](typescript/instrumentation/README.md#what-it-supports) wrappers' READMEs.
 
 <details>
@@ -234,9 +234,9 @@ Add more as you need it:
 
 <br>
 
-Upstream renamed a v1.0 component's `catalogId`, `accessibility`, `metadata` and `checks` to `@catalogId`, `@accessibility`, `@metadata` and `@checks`. Upstream reads both forms and emits the `@` form.
+Upstream renamed a v1.0 component's `catalogId`, `accessibility`, `metadata` and `checks` to `@catalogId`, `@accessibility`, `@metadata` and `@checks`. Upstream reads both forms and emits the `@` form, except that its web renderers, from `@a2ui/web_core` 0.18.0, read a bare `accessibility` on pre-1.0 surfaces alone ([#4712](https://github.com/a2ui-project/a2ui/pull/4712)).
 
-Spectra reads both. A bare key passes where upstream's transition accepts it, where the component's schema declares no property of that name, and the viewer marks it as the legacy form. A component carrying both forms of a key is rejected. When upstream drops the bare form ([#4082](https://github.com/a2ui-project/a2ui/issues/4082)), so does Spectra.
+Spectra reads both. A bare key passes where upstream's transition accepts it, where the component's schema declares no property of that name, and the viewer marks it as the legacy form, saying beside a v1.0 component's bare `accessibility` that the web renderers do not apply it. A component carrying both forms of a key is rejected. When upstream drops the bare form ([#4082](https://github.com/a2ui-project/a2ui/issues/4082)), so does Spectra.
 
 Every upstream release Spectra uses at `0.1.0` reads both forms and emits the `@` form, except `@a2ui/agent` below 0.2, which emits the bare keys.
 

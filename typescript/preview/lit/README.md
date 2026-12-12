@@ -53,8 +53,8 @@ The sample catalog app in [`samples/preview/lit/`](../../../samples/preview/lit/
 
 | Package          | Range     | Tested at |
 | ---------------- | --------- | --------- |
-| `@a2ui/lit`      | `^0.17.0` | 0.17.0    |
-| `@a2ui/web_core` | `^0.17.0` | 0.17.0    |
+| `@a2ui/lit`      | `^0.17.1` | 0.17.1    |
+| `@a2ui/web_core` | `^0.18.0` | 0.18.0    |
 | `lit`            | `^3.3.3`  | 3.3.3     |
 
 The published releases read a v1.0 component's envelope keys in both forms. See [What Spectra supports](../../../README.md#what-spectra-supports).
