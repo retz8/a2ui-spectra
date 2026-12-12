@@ -125,45 +125,35 @@ On macOS and Windows, prefer `npx`, `uvx` or the install scripts: the binary the
 
 ## First run
 
-From your agent's folder, start the agent under Spectra: the URL it serves A2A on, then the command that starts it.
+### 1. Start your agent under Spectra
 
-**Python:**
+From your agent's folder, give the URL your agent serves A2A on, then the command that starts it:
 
 ```sh
+# Python
 a2ui-spectra run --agent-url http://localhost:10002 -- uv run .
-```
 
-**TypeScript:**
-
-```sh
+# TypeScript
 a2ui-spectra run --agent-url http://localhost:10002 -- node agent.js
 ```
 
 Through npm or PyPI, put `npx` or `uvx` in front: `npx a2ui-spectra run …`.
 
-The viewer opens in your browser. Send a message from its message box, and the turn arrives step by step. A save in the folder restarts the agent, and Ctrl-C stops both.
+### 2. Send a message
 
-Spectra sees your agent's model calls through its model proxy. It sets the variables model clients read their base address from, such as `OPENAI_BASE_URL` and `GOOGLE_GEMINI_BASE_URL`, to the proxy, which records each call and forwards it with the key your agent sends. Its first lines say where each one forwards:
+The viewer opens in your browser. Send a message from its message box, and the turn arrives step by step. A save in the folder restarts the agent; Ctrl-C stops both.
 
-```text
-a2ui-spectra: The model proxy for OPENAI_BASE_URL is at http://127.0.0.1:9822/OPENAI_BASE_URL, forwarding to https://api.openai.com/v1
-```
+### If your setup differs
 
-The proxy forwards to the provider's own API unless the variable is set in the shell you start Spectra from. If your agent reaches the model through a gateway whose address it reads from its own `.env`, set that variable in Spectra's shell too, and the proxy forwards to the gateway.
+> [!TIP]
+> **Model calls through a gateway?** Set the gateway's address variable, such as `OPENAI_BASE_URL`, in the shell you start Spectra from too, not only in the agent's `.env`. Otherwise Spectra's model proxy forwards to the provider's own API.
 
-**An agent you start yourself:** attach to it. Spectra cannot set the agent's variables, so it prints them instead; set them in the agent's shell and restart the agent.
-
-```sh
-a2ui-spectra attach http://localhost:10002
-```
-
-```text
-a2ui-spectra: To see model and tool calls, set these in the agent's shell and restart it:
-export GOOGLE_GEMINI_BASE_URL=http://127.0.0.1:9822/GOOGLE_GEMINI_BASE_URL  # forwards to https://generativelanguage.googleapis.com
-…
-export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:9823  # for Spectra's OpenTelemetry receiver
-…
-```
+> [!TIP]
+> **Starting the agent yourself?** Attach to it instead, then set the variables Spectra prints in the agent's shell and restart the agent:
+>
+> ```sh
+> a2ui-spectra attach http://localhost:10002
+> ```
 
 Every command, option and config setting is in [`tools/spectra/`](tools/spectra/README.md).
 
