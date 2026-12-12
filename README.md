@@ -48,6 +48,15 @@ The evidence is scattered across logs, the network and the browser, and every re
 - **Replay for free.** Save any turn as a fixture, a JSON file in your repo, and replay it like Ruby's VCR, every model and tool call answered from the record. After a prompt edit, the model is called only from where the request changed. In CI, `a2ui-spectra test` replays them all.
 - **Stay in the loop.** Restart on save, the agent's logs, the last turn re-run with one press, and the preview reloading when your catalog changes.
 
+Add more as you need it:
+
+| Add                                                                                        | And see                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Nothing                                                                                    | Turns, checks, the basic catalog's preview, model calls with tokens and cost, replay |
+| A [config file](tools/spectra/README.md#the-config-file)                                   | Your own catalog's checks, and your tool calls recorded                              |
+| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | The A2UI step: raw text to components, retries, parse errors; your framework's spans |
+| A [preview adapter](#preview-your-own-catalog) on your catalog's dev server                | Your own components, drawn by your own renderer                                      |
+
 ## Install
 
 **Works with** an agent speaking A2UI v0.9, v0.9.1 or v1.0, over A2A 0.3 or 1.0 with JSON-RPC, in any language and on any framework. Everything else Spectra supports is in [What Spectra supports](#what-spectra-supports).
@@ -212,15 +221,6 @@ Spectra is one local process at the edges every agent stack already has: the wir
 
 **Your keys stay yours.** Spectra runs on your machine and nothing is deployed. The API keys and other credentials your agent sends in headers and URL parameters are removed from everything it records, before it shows or saves anything. One sent inside a request's body, in a URL's path, or under a header name that does not say what it is, is recorded as sent; the rules are in [Model and tool calls](docs/design/model-and-tool-calls.md).
 
-Add more as you need it:
-
-| Add                                                                                        | And see                                                                              |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Nothing                                                                                    | Turns, checks, the basic catalog's preview, model calls with tokens and cost, replay |
-| A [config file](tools/spectra/README.md#the-config-file)                                   | Your own catalog's checks, and your tool calls recorded                              |
-| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | The A2UI step: raw text to components, retries, parse errors; your framework's spans |
-| A [preview adapter](#preview-your-own-catalog) on your catalog's dev server                | Your own components, drawn by your own renderer                                      |
-
 ## What Spectra supports
 
 - **A2UI:** v0.9, v0.9.1 and v1.0, upstream's current and previous versions in [`versions.json`](https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json). Not v0.8.
@@ -263,7 +263,9 @@ The design docs explain each part of Spectra: what it does, the rules it follows
 
 The turn record, the file format every fixture is, is specified in [`specification/turn_record/v0_1/`](specification/turn_record/v0_1/README.md).
 
-## In this repo
+## Working on Spectra
+
+### In this repo
 
 | Package                                                                                                                                                        | What it is                                                           |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -278,7 +280,7 @@ The turn record, the file format every fixture is, is specified in [`specificati
 | [`skills/a2ui-spectra/`](skills/a2ui-spectra/SKILL.md)                                                                                                         | The skill for a coding agent using Spectra                           |
 | [`samples/preview/`](samples/preview/react/README.md)                                                                                                          | Sample catalog apps, one per preview adapter                         |
 
-## Development
+### Development
 
 The repository is Yarn workspaces built with Wireit, and a uv workspace for the Python wrapper. With Node 22 at 22.22.3 or later, Yarn 4 through Corepack, and uv, from the repository root:
 
