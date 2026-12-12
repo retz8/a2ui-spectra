@@ -61,17 +61,16 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 **Works with** an agent speaking **A2UI v1.0**, or v0.9 and v0.9.1, over **A2A 1.0 with JSON-RPC**, or A2A 0.3 with JSON-RPC, in any language and on any framework. Everything else Spectra supports is in [What Spectra supports](#what-spectra-supports).
 
-**npm**, with Node 22 or later:
+### With npm or PyPI
+
+npm needs Node 22 or later, and PyPI [uv](https://docs.astral.sh/uv/):
 
 ```sh
-npx a2ui-spectra
+npx a2ui-spectra   # npm
+uvx a2ui-spectra   # PyPI
 ```
 
-**PyPI**, with [uv](https://docs.astral.sh/uv/):
-
-```sh
-uvx a2ui-spectra
-```
+### With the install script
 
 **macOS and Linux**, from the GitHub release into `~/.local/bin`, or `$XDG_BIN_HOME` when it is set, its checksum verified:
 
@@ -85,7 +84,8 @@ curl -fsSL https://raw.githubusercontent.com/retz8/a2ui-spectra/main/scripts/pub
 irm https://raw.githubusercontent.com/retz8/a2ui-spectra/main/scripts/public/install.ps1 | iex
 ```
 
-Runs on macOS arm64 and x64, Linux x64 and arm64 on glibc, and Windows x64; not on Windows arm64, or Linux on musl, such as Alpine. The binary makes no request of its own: no update check and no usage counts.
+> [!NOTE]
+> Runs on macOS arm64 and x64, Linux x64 and arm64 on glibc, and Windows x64; not on Windows arm64, or Linux on musl, such as Alpine. The binary makes no request of its own: no update check and no usage counts.
 
 <details>
 <summary><b>Downloading the binary by hand</b></summary>
@@ -161,26 +161,33 @@ Every command, option and config setting is in [`tools/spectra/`](tools/spectra/
 
 Out of the box, the preview draws the basic catalogs. Add a small page to your catalog's dev server, and Spectra draws your agent's surfaces with your own components and renderer, and shows the exact action a press sends your agent.
 
-1. Install the adapter for your renderer in your catalog's app:
+### 1. Install the adapter for your renderer
 
-   ```sh
-   npm install --save-dev a2ui-spectra-preview-react   # or -lit, or -angular
-   ```
+In your catalog's app:
 
-2. Add a page holding the adapter with your catalogs, a few lines given in the [React](typescript/preview/react/README.md#set-it-up), [Lit](typescript/preview/lit/README.md#set-it-up) or [Angular](typescript/preview/angular/README.md#set-it-up) adapter's README.
+```sh
+npm install --save-dev a2ui-spectra-preview-react   # or -lit, or -angular
+```
 
-3. Name the page, and your catalog, in `a2ui-spectra.json`, in the folder you start Spectra from:
+### 2. Add a preview page
 
-   ```json
-   {
-     "catalogs": ["./catalog.json"],
-     "preview": ["http://localhost:9831/"]
-   }
-   ```
+A page holding the adapter with your catalogs, a few lines given in the [React](typescript/preview/react/README.md#set-it-up), [Lit](typescript/preview/lit/README.md#set-it-up) or [Angular](typescript/preview/angular/README.md#set-it-up) adapter's README.
 
-   The address is the page's, wherever your catalog's app serves it; `http://localhost:9831/` is the sample catalog app's.
+### 3. Name the page and your catalog in the config file
 
-The [sample catalog apps](samples/preview/react/README.md) are full examples, one per renderer.
+In `a2ui-spectra.json`, in the folder you start Spectra from:
+
+```json
+{
+  "catalogs": ["./catalog.json"],
+  "preview": ["http://localhost:9831/"]
+}
+```
+
+The address is the page's, wherever your catalog's app serves it; `http://localhost:9831/` is the sample catalog app's.
+
+> [!TIP]
+> The [sample catalog apps](samples/preview/react/README.md) are full examples, one per renderer.
 
 ## OpenTelemetry instrumentation
 
@@ -190,29 +197,45 @@ Out of the box, Spectra sees what goes in and out of your agent. Add the wrapper
 - **Why a block failed to parse**, and the retry it cost.
 - **The prompt the SDK wrote** from your catalog.
 
-Install it beside your agent, and launch the agent under it.
-
-**Python**, on `a2ui-agent-sdk`:
+### 1. Install it beside your agent
 
 ```sh
+# Python, on a2ui-agent-sdk
 uv add --dev a2ui-spectra-instrumentation
-a2ui-spectra run --agent-url http://localhost:10002 -- uv run opentelemetry-instrument python agent.py
+
+# TypeScript, on @a2ui/agent
+npm install --save-dev a2ui-spectra-instrumentation
 ```
 
-**TypeScript**, on `@a2ui/agent`:
+### 2. Launch the agent under it
 
 ```sh
-npm install --save-dev a2ui-spectra-instrumentation
+# Python
+a2ui-spectra run --agent-url http://localhost:10002 -- uv run opentelemetry-instrument python agent.py
+
+# TypeScript
 a2ui-spectra run --agent-url http://localhost:10002 -- node --import a2ui-spectra-instrumentation/register agent.js
 ```
 
-Or switch it on with one line of code: see the [Python](python/a2ui_spectra_instrumentation/README.md) and [TypeScript](typescript/instrumentation/README.md) wrappers' READMEs.
+> [!TIP]
+> **Rather keep your launch command?** Switch it on with one line of code instead: see the [Python](python/a2ui_spectra_instrumentation/README.md) and [TypeScript](typescript/instrumentation/README.md) wrappers' READMEs.
 
-Your framework's own spans, ADK's among them, join the same turn: which step made each call, and the tools that never cross the network. See [the recipe for a Python agent](docs/design/opentelemetry.md#the-recipe-for-a-python-agent).
+> [!NOTE]
+> **Your framework's own spans**, ADK's among them, join the same turn: which step made each call, and the tools that never cross the network. See [the recipe for a Python agent](docs/design/opentelemetry.md#the-recipe-for-a-python-agent).
 
 ## With a coding agent
 
-Let your coding agent debug the A2UI agent with you. The skill in [`skills/a2ui-spectra/`](skills/a2ui-spectra/SKILL.md) teaches it Spectra's loop: start the agent under Spectra, send a message or an action, read the turn's calls, parse errors and checks, change the code and send again, then save the turn as a fixture that `a2ui-spectra test` replays. The preview stays yours to look at.
+Let your coding agent debug the A2UI agent with you. The skill in [`skills/a2ui-spectra/`](skills/a2ui-spectra/SKILL.md) teaches it Spectra's loop:
+
+1. Start the agent under Spectra.
+2. Send a message or an action.
+3. Read the turn's calls, parse errors and checks.
+4. Change the code and send again.
+5. Save the turn as a fixture that `a2ui-spectra test` replays.
+
+The preview stays yours to look at.
+
+### Install the skill
 
 Copy the folder into your coding agent's skills folder: for [Claude Code](https://code.claude.com/docs/en/skills), `.claude/skills/` in your project, or `~/.claude/skills/` for every project on the machine. It is in the [Agent Skills](https://agentskills.io/specification) format, and lives in this repository, not in Spectra's packages.
 
@@ -225,7 +248,9 @@ Spectra is one local process at the edges every agent stack already has: the wir
   <img alt="Spectra at the edges of an agent. The viewer's message box sends a turn over A2A to Spectra's wire proxy, which opens the turn and passes it on to your agent. The agent's model calls go through the model proxy to Gemini, OpenAI or Anthropic, and its tool calls through the tool proxy to MCP servers and HTTP tools; each proxy records the call and passes it on as sent. The agent's OpenTelemetry spans go to the receiver over OTLP, and Spectra streams each turn live to the viewer." src="docs/design/diagrams/spectra.png">
 </picture>
 
-**Your keys stay yours.** Spectra runs on your machine and nothing is deployed. The API keys and other credentials your agent sends in headers and URL parameters are removed from everything it records, before it shows or saves anything. One sent inside a request's body, in a URL's path, or under a header name that does not say what it is, is recorded as sent; the rules are in [Model and tool calls](docs/design/model-and-tool-calls.md).
+### Your keys stay yours
+
+Spectra runs on your machine and nothing is deployed. The API keys and other credentials your agent sends in headers and URL parameters are removed from everything it records, before it shows or saves anything. One sent inside a request's body, in a URL's path, or under a header name that does not say what it is, is recorded as sent; the rules are in [Model and tool calls](docs/design/model-and-tool-calls.md).
 
 ## What Spectra supports
 
@@ -235,7 +260,8 @@ Spectra is one local process at the edges every agent stack already has: the wir
 - **Upstream packages:** the published releases `0.1.0` was tested on: `a2ui-agent-sdk` 0.14.1, with `a2ui-core` 0.9.0 and `a2ui-adk` 0.5.0; `@a2ui/agent` 0.4.0; `@a2ui/web_core` 0.18.0, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0. Each package's range is in the [wrappers'](#opentelemetry-instrumentation) and the [preview adapters'](#preview-your-own-catalog) READMEs.
 - **OpenTelemetry, for the wrappers:** OpenTelemetry Python 1.x from 1.39.0, and OpenTelemetry JavaScript's 2.x line, not its 3.x yet. Each range is tested at its floor and at its published latest; the ranges are in the [Python](python/a2ui_spectra_instrumentation/README.md#what-it-supports) and [TypeScript](typescript/instrumentation/README.md#what-it-supports) wrappers' READMEs.
 
-Spectra reads a v1.0 component's envelope keys in both forms, the bare `catalogId` and the renamed `@catalogId` among them, as upstream does during its rename. Which release reads and emits which form is in [The checks](docs/design/checks.md#a-v10-components-envelope-keys).
+> [!NOTE]
+> Spectra reads a v1.0 component's envelope keys in both forms, the bare `catalogId` and the renamed `@catalogId` among them, as upstream does during its rename. Which release reads and emits which form is in [The checks](docs/design/checks.md#a-v10-components-envelope-keys).
 
 ## How each part works
 
