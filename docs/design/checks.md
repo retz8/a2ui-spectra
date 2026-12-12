@@ -163,7 +163,7 @@ Each component the agent sent in an `updateComponents`, and in a v1.0 `createSur
 
 ### A v1.0 component's envelope keys
 
-Upstream renamed a v1.0 component's `catalogId`, `accessibility`, `metadata` and `checks` to `@catalogId`, `@accessibility`, `@metadata` and `@checks`. During the transition its core SDKs and renderers read the bare keys as well, except that its web renderers, from web core 0.18.0, read a bare `accessibility` on pre-1.0 surfaces alone ([#4712](https://github.com/a2ui-project/a2ui/pull/4712)), while the specification, the catalogs and the agent SDKs emit the `@` form alone; the bare form's removal is upstream's open issue [#4082](https://github.com/a2ui-project/a2ui/issues/4082). Which upstream release reads or emits which form is in the root README's collapsed block on v1.0's renamed envelope keys, under [What Spectra supports](../../README.md#what-spectra-supports).
+Upstream renamed a v1.0 component's `catalogId`, `accessibility`, `metadata` and `checks` to `@catalogId`, `@accessibility`, `@metadata` and `@checks`. During the transition its core SDKs and renderers read the bare keys as well, except that its web renderers, from web core 0.18.0, read a bare `accessibility` on pre-1.0 surfaces alone ([#4712](https://github.com/a2ui-project/a2ui/pull/4712)), while the specification, the catalogs and the agent SDKs emit the `@` form alone; the bare form's removal is upstream's open issue [#4082](https://github.com/a2ui-project/a2ui/issues/4082). Every upstream release Spectra uses at `0.1.0` reads both forms and emits the `@` form, except `@a2ui/agent` below 0.2, which emits the bare keys.
 
 Spectra reads the keys as upstream web core reads them at the pin, in `typescript/core/web_core/src/catalog/component_envelope.ts`:
 

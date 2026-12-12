@@ -65,7 +65,7 @@ The sample catalog app in [`samples/preview/angular/`](../../../samples/preview/
 | `@a2ui/web_core`                               | `^0.18.0` | 0.18.0    |
 | `@angular/core` and the other Angular packages | `^22.2.3` | 22.3.0    |
 
-The published releases read a v1.0 component's envelope keys in both forms. See [What Spectra supports](../../../README.md#what-spectra-supports).
+The published releases read a v1.0 component's envelope keys in both forms. See [the checks doc](../../../docs/design/checks.md#a-v10-components-envelope-keys).
 
 ## When nothing shows up
 

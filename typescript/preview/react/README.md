@@ -60,7 +60,7 @@ The sample catalog app in [`samples/preview/react/`](../../../samples/preview/re
 | `@a2ui/web_core`     | `^0.18.0`              | 0.18.0    |
 | `react`, `react-dom` | `^18.0.0 \|\| ^19.0.0` | 19.3.1    |
 
-The published releases read a v1.0 component's envelope keys in both forms. See [What Spectra supports](../../../README.md#what-spectra-supports).
+The published releases read a v1.0 component's envelope keys in both forms. See [the checks doc](../../../docs/design/checks.md#a-v10-components-envelope-keys).
 
 ## When nothing shows up
 

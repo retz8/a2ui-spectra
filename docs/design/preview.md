@@ -368,7 +368,7 @@ Each adapter takes its framework and upstream's packages as peer dependencies, s
 | `a2ui-spectra-preview-lit`     | `@a2ui/lit` `^0.17.1`     | `@a2ui/web_core` `^0.18.0` | `lit` `^3.3.3`                                                               |
 | `a2ui-spectra-preview-angular` | `@a2ui/angular` `^0.18.0` | `@a2ui/web_core` `^0.18.0` | `@angular/common`, `@angular/core` and `@angular/platform-browser` `^22.2.3` |
 
-Inside these ranges, a Spectra release supports the published releases it was tested on; the floors are the low ends of the ranges. The published renderers, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0 on `@a2ui/web_core` 0.18.0, read both forms of a v1.0 component's envelope keys, and refuse a component carrying both forms of one key; a page on them reports that refusal in the renderer's own words, as a refused message. Which release reads which form is in the root README's [What Spectra supports](../../README.md#what-spectra-supports), and how Spectra itself judges the two forms in [the checks doc](checks.md).
+Inside these ranges, a Spectra release supports the published releases it was tested on; the floors are the low ends of the ranges. The published renderers, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0 on `@a2ui/web_core` 0.18.0, read both forms of a v1.0 component's envelope keys, and refuse a component carrying both forms of one key; a page on them reports that refusal in the renderer's own words, as a refused message. Which release reads which form, and how Spectra itself judges the two forms, are in [the checks doc](checks.md#a-v10-components-envelope-keys).
 
 ### The built-in page
 
