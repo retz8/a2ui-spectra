@@ -48,14 +48,14 @@ The evidence is scattered across logs, the network and the browser, and every re
 - **Replay for free.** Save any turn as a fixture, a JSON file in your repo, and replay it like Ruby's VCR, every model and tool call answered from the record. After a prompt edit, the model is called only from where the request changed. In CI, `a2ui-spectra test` replays them all.
 - **Stay in the loop.** Restart on save, the agent's logs, the last turn re-run with one press, and the preview reloading when your catalog changes.
 
-Add more as you need it:
+**Start with nothing added to your agent.** Each addition shows more:
 
-| Add                                                                                        | And see                                                                              |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Nothing                                                                                    | Turns, checks, the basic catalog's preview, model calls with tokens and cost, replay |
-| A [config file](tools/spectra/README.md#the-config-file)                                   | Your own catalog's checks, and your tool calls recorded                              |
-| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | The A2UI step: raw text to components, retries, parse errors; your framework's spans |
-| A [preview adapter](#preview-your-own-catalog) on your catalog's dev server                | Your own components, drawn by your own renderer                                      |
+| Add                                                                                        | And see                                                                                                   |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| **Nothing**                                                                                | **Every turn**, its checks, the basic catalog's preview, model calls with tokens and cost, and **replay** |
+| A [config file](tools/spectra/README.md#the-config-file)                                   | **Your own catalog's checks**, and your tool calls recorded                                               |
+| The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | **The A2UI step**: raw text to components, retries, parse errors; your framework's spans                  |
+| A [preview adapter](#preview-your-own-catalog) on your catalog's dev server                | **Your own components**, drawn by your own renderer                                                       |
 
 ## Install
 
