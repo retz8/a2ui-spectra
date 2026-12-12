@@ -59,7 +59,7 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 ## Install
 
-**Works with** an agent speaking A2UI v0.9, v0.9.1 or v1.0, over A2A 0.3 or 1.0 with JSON-RPC, in any language and on any framework. Everything else Spectra supports is in [What Spectra supports](#what-spectra-supports).
+**Works with** an agent speaking **A2UI v1.0**, or v0.9 and v0.9.1, over **A2A 1.0 with JSON-RPC**, or A2A 0.3 with JSON-RPC, in any language and on any framework. Everything else Spectra supports is in [What Spectra supports](#what-spectra-supports).
 
 **npm**, with Node 22 or later:
 
