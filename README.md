@@ -15,7 +15,7 @@
 <p align="center"><b>Status:</b> not released yet. Spectra runs from source; see <a href="tools/spectra/README.md"><code>tools/spectra/</code></a>.</p>
 
 <p align="center">
-  <a href="#what-spectra-supports">Supports</a> · <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#how-each-part-works">Design docs</a>
+  <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#what-spectra-supports">Supports</a> · <a href="#how-each-part-works">Design docs</a>
 </p>
 
 ![A message sent to upstream's Python restaurant finder from Spectra's viewer: the model call, the tool call and the A2UI messages arrive as steps while the surface draws itself in the preview](docs/images/turn.gif)
@@ -57,25 +57,9 @@ The evidence is scattered across logs, the network and the browser, and every re
 | The [wrapper](#opentelemetry-instrumentation) for upstream's agent SDKs, and OpenTelemetry | **A view inside the agent SDK**, where the model's text becomes your UI: which text became which component, parse errors and their retries; your framework's spans |
 | A [preview page](#preview-your-own-catalog) in your catalog's app                          | **A live preview drawn with your own components** and your own renderer                                                                                            |
 
-## What Spectra supports
-
-| Your agent's                                                     | Supported                                                                                                                                                                                        |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **A2UI**                                                         | **v1.0**, v0.9 and v0.9.1, upstream's current and previous versions in [`versions.json`](https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json); not v0.8                   |
-| **Transport**                                                    | **A2A 1.0** and A2A 0.3, over JSON-RPC: a send, or a stream over server-sent events                                                                                                              |
-| **Language, framework**                                          | Any                                                                                                                                                                                              |
-| **Model API**                                                    | Read in full: **Gemini**, **OpenAI**'s Chat Completions and Responses, and **Anthropic**'s Messages. Any other call is recorded raw                                                              |
-| **Agent SDK**, for the [wrapper](#opentelemetry-instrumentation) | **`a2ui-agent-sdk`** 0.11.0 or later, in Python; **`@a2ui/agent`** 0.1.0 or later, in TypeScript                                                                                                 |
-| **OpenTelemetry**, for the wrapper                               | Python 1.x from 1.39.0; JavaScript's `@opentelemetry/api` 1.3 to 1.9 with the SDK's 2.x line, not 3.x yet                                                                                        |
-| **Renderer**, for [your own preview](#preview-your-own-catalog)  | **`@a2ui/react`** 0.17 from 0.17.1, on React 18 or 19; **`@a2ui/lit`** 0.17 from 0.17.1, on Lit 3 from 3.3.3; **`@a2ui/angular`** 0.18, on Angular 22 from 22.2.3; each on `@a2ui/web_core` 0.18 |
-| **Machine**                                                      | macOS arm64 and x64, Linux x64 and arm64 on glibc, and Windows x64; not Windows arm64, or Linux on musl, such as Alpine                                                                          |
-
-`0.1.0` was tested on the published releases `a2ui-agent-sdk` 0.14.1, with `a2ui-core` 0.9.0 and `a2ui-adk` 0.5.0; `@a2ui/agent` 0.4.0; `@a2ui/web_core` 0.18.0, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0. Each package's full range is in the [Python](python/a2ui_spectra_instrumentation/README.md#what-it-supports) and [TypeScript](typescript/instrumentation/README.md#what-it-supports) wrappers' READMEs and the [React](typescript/preview/react/README.md#what-it-supports), [Lit](typescript/preview/lit/README.md#what-it-supports) and [Angular](typescript/preview/angular/README.md#what-it-supports) adapters'.
-
-> [!NOTE]
-> Spectra reads a v1.0 component's envelope keys in both forms, the bare `catalogId` and the renamed `@catalogId` among them, as upstream does during its rename. Which release reads and emits which form is in [The checks](docs/design/checks.md#a-v10-components-envelope-keys).
-
 ## Install
+
+**Works with** an agent speaking **A2UI v1.0**, or v0.9 and v0.9.1, over **A2A 1.0 with JSON-RPC**, or A2A 0.3 with JSON-RPC, in any language and on any framework. The SDKs, renderers and machines are in [What Spectra supports](#what-spectra-supports).
 
 ### With npm or PyPI
 
@@ -274,6 +258,24 @@ Spectra is one local process at the edges every agent stack already has: the wir
 Spectra runs on your machine and nothing is deployed. The API keys and other credentials your agent sends in headers and URL parameters are removed from everything it records, before it shows or saves anything. One sent inside a request's body, in a URL's path, or under a header name that does not say what it is, is recorded as sent; the rules are in [Model and tool calls](docs/design/model-and-tool-calls.md).
 
 Every turn is saved in `.a2ui-spectra/turns/`, which Spectra keeps out of git with a `.gitignore` of its own. A fixture is a turn you save into `a2ui-spectra-fixtures/`, a folder meant to be committed. It holds the prompts, tool results and user messages as sent, so review it before you commit it; [Replay and fixtures](docs/design/replay-and-fixtures.md) has the rest.
+
+## What Spectra supports
+
+| Your agent's                                                     | Supported                                                                                                                                                                                        |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **A2UI**                                                         | **v1.0**, v0.9 and v0.9.1, upstream's current and previous versions in [`versions.json`](https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json); not v0.8                   |
+| **Transport**                                                    | **A2A 1.0** and A2A 0.3, over JSON-RPC: a send, or a stream over server-sent events                                                                                                              |
+| **Language, framework**                                          | Any                                                                                                                                                                                              |
+| **Model API**                                                    | Read in full: **Gemini**, **OpenAI**'s Chat Completions and Responses, and **Anthropic**'s Messages. Any other call is recorded raw                                                              |
+| **Agent SDK**, for the [wrapper](#opentelemetry-instrumentation) | **`a2ui-agent-sdk`** 0.11.0 or later, in Python; **`@a2ui/agent`** 0.1.0 or later, in TypeScript                                                                                                 |
+| **OpenTelemetry**, for the wrapper                               | Python 1.x from 1.39.0; JavaScript's `@opentelemetry/api` 1.3 to 1.9 with the SDK's 2.x line, not 3.x yet                                                                                        |
+| **Renderer**, for [your own preview](#preview-your-own-catalog)  | **`@a2ui/react`** 0.17 from 0.17.1, on React 18 or 19; **`@a2ui/lit`** 0.17 from 0.17.1, on Lit 3 from 3.3.3; **`@a2ui/angular`** 0.18, on Angular 22 from 22.2.3; each on `@a2ui/web_core` 0.18 |
+| **Machine**                                                      | macOS arm64 and x64, Linux x64 and arm64 on glibc, and Windows x64; not Windows arm64, or Linux on musl, such as Alpine                                                                          |
+
+`0.1.0` was tested on the published releases `a2ui-agent-sdk` 0.14.1, with `a2ui-core` 0.9.0 and `a2ui-adk` 0.5.0; `@a2ui/agent` 0.4.0; `@a2ui/web_core` 0.18.0, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0. Each package's full range is in the [Python](python/a2ui_spectra_instrumentation/README.md#what-it-supports) and [TypeScript](typescript/instrumentation/README.md#what-it-supports) wrappers' READMEs and the [React](typescript/preview/react/README.md#what-it-supports), [Lit](typescript/preview/lit/README.md#what-it-supports) and [Angular](typescript/preview/angular/README.md#what-it-supports) adapters'.
+
+> [!NOTE]
+> Spectra reads a v1.0 component's envelope keys in both forms, the bare `catalogId` and the renamed `@catalogId` among them, as upstream does during its rename. Which release reads and emits which form is in [The checks](docs/design/checks.md#a-v10-components-envelope-keys).
 
 ## How each part works
 
