@@ -249,7 +249,7 @@ export function replay(
 
 /**
  * The most components Spectra reads in one message. Web core's message
- * schema, on the `zod` release web core 0.17.0 takes, collects every failure
+ * schema, on the `zod` release web core 0.18.0 takes, collects every failure
  * of every failing element of a `components` list with no cap
  * (GHSA-mrhx-c7xc-m3w5), so a message of a million failing components takes
  * it to 1.5 GB and 8 s. Measured on web core 0.16.1, on the same `zod`

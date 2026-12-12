@@ -49,7 +49,7 @@ wheels = [
 
 [[package]]
 name = "a2ui-adk"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "a2ui-agent-sdk" },
@@ -58,14 +58,14 @@ dependencies = [
     { name = "google-genai", version = "2.33.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "google-genai", version = "2.34.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c1/4b/6bcae23787e1c7b672a3d514f957b0ab656204d47e0ab94a2b9626f426c2/a2ui_adk-0.4.0.tar.gz", hash = "sha256:803ddd80ccb1f6bf248782cc14afc650a62637a76d8db7d961113a5fc0ef628d", size = 68233, upload-time = "2026-12-01T23:56:42.522Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/bc/29491438a6021b14619fc0d33e9dc06957854d0a63d3de0fefcd05f68f38/a2ui_adk-0.5.0.tar.gz", hash = "sha256:8b33f32f919d2d8384bdec9123675047fe8d9419c5cf175bb2e7903a888f368b", size = 69241, upload-time = "2026-12-11T17:36:35.996Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/c6/3a1a3e6c3fe6cc187c873246dfc92982bc914f55a328059216dca6845cb5/a2ui_adk-0.4.0-py3-none-any.whl", hash = "sha256:c9e0f059a871c6249d055e584b83fe1870543a0e61ff787bde946ac934e59243", size = 38958, upload-time = "2026-12-01T23:56:37.199Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/4d/08059c4f1aea84288247c89b63fb673c395d63a7efbb622f946b6eafa540/a2ui_adk-0.5.0-py3-none-any.whl", hash = "sha256:30b49ec29fb0b04af6ac27ad9c5e53c6df210f1200a716365c26c760f4fa1ba4", size = 39805, upload-time = "2026-12-11T17:36:32.462Z" },
 ]
 
 [[package]]
 name = "a2ui-agent-sdk"
-version = "0.14.0"
+version = "0.14.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "a2ui-core" },
@@ -74,9 +74,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/39/91/9f549297754e930665d20b6170e73d759561ccc0a3dd48684206ccba9500/a2ui_agent_sdk-0.14.0.tar.gz", hash = "sha256:3f6ed45e79583a949ca4308401636dbdee853e86e8618465d6e90c9fef350715", size = 562550, upload-time = "2026-12-09T23:38:36.097Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/28/21b8ef783696546d36a492863b92dd4177b8650a24b7bf1f7fe4de5e7751/a2ui_agent_sdk-0.14.1.tar.gz", hash = "sha256:e4371bd668dd9187a416c919f095931a3331ffcb6ca8b08f95cb41dec64a850b", size = 563364, upload-time = "2026-12-11T17:36:37.092Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/08/e7b2bac0559e83cead0e4950ffebcab18fd02ce4014c110abf629fad21ba/a2ui_agent_sdk-0.14.0-py3-none-any.whl", hash = "sha256:be6745db78f8bea7fba48736eab10919e653c7a9fdad020d8f6003917be23c02", size = 387957, upload-time = "2026-12-09T23:38:31.965Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/e7/30ac66cb6797fad9f7c9f4f8439c7b8c95d970b2a9f035ad1d2c501142b4/a2ui_agent_sdk-0.14.1-py3-none-any.whl", hash = "sha256:f7817cdb9dffc9859b4101e2fca3fe2b16ef4eb74c0d30995612ca0f15675778", size = 388239, upload-time = "2026-12-11T17:36:33.804Z" },
 ]
 
 [[package]]
@@ -165,8 +165,8 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "a2ui-a2a", specifier = "==0.5.0" },
-    { name = "a2ui-adk", specifier = "==0.4.0" },
-    { name = "a2ui-agent-sdk", specifier = "==0.14.0" },
+    { name = "a2ui-adk", specifier = "==0.5.0" },
+    { name = "a2ui-agent-sdk", specifier = "==0.14.1" },
     { name = "a2ui-core", specifier = "==0.9.0" },
     { name = "a2ui-spectra-instrumentation", editable = "python/a2ui_spectra_instrumentation" },
 ]

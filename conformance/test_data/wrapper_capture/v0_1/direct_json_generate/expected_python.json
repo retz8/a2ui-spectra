@@ -45,7 +45,7 @@
               }
             ],
             "a2ui.sdk.name": "a2ui-agent-sdk",
-            "a2ui.sdk.version": "0.14.0",
+            "a2ui.sdk.version": "0.14.1",
             "a2ui.received.attributes": {
               "a2ui.event.kind": "prompt_generation",
               "a2ui.record.version": "v0.1",
@@ -53,7 +53,7 @@
               "a2ui.prompt.inference_format": "direct_json",
               "a2ui.prompt.catalogs": "[{\"catalogId\":\"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json\",\"protocolVersion\":\"v1.0\"}]",
               "a2ui.sdk.name": "a2ui-agent-sdk",
-              "a2ui.sdk.version": "0.14.0"
+              "a2ui.sdk.version": "0.14.1"
             }
           },
           "status": {
