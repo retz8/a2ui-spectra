@@ -160,6 +160,19 @@ The viewer opens in your browser. Send a message from its message box, and the t
 > a2ui-spectra attach http://localhost:10002
 > ```
 
+> [!TIP]
+> **Model endpoint written in your code?** Its calls do not reach Spectra's model proxy. Read the base address from the variable your client knows, such as `OPENAI_BASE_URL`, instead. Vertex AI is not redirected.
+
+> [!TIP]
+> **Testing from your own app?** Point your host at the wire proxy in place of the agent's URL, `http://127.0.0.1:9821/` by default; Spectra prints the address at start. Its turns are captured as the message box's are.
+
+> [!TIP]
+> **Agent behind auth?** Give the message box its headers, on the command line or as `agent.headers` in the config file:
+>
+> ```sh
+> a2ui-spectra run -H "Authorization: Bearer $AGENT_TOKEN" --agent-url http://localhost:10002 -- uv run .
+> ```
+
 Every command, option and config setting is in [`tools/spectra/`](tools/spectra/README.md).
 
 ## Preview your own catalog
@@ -196,7 +209,7 @@ The address is the page's, wherever your catalog's app serves it; `http://localh
 
 ## OpenTelemetry instrumentation
 
-Out of the box, Spectra sees what goes in and out of your agent. Add the wrapper, the `a2ui-spectra-instrumentation` package, to see inside the agent SDK, where the model's text becomes your UI:
+Out of the box, Spectra sees what goes in and out of your agent. Add the wrapper, the `a2ui-spectra-instrumentation` package, to see inside upstream's agent SDK, `a2ui-agent-sdk` in Python or `@a2ui/agent` in TypeScript, where the model's text becomes your UI:
 
 - **Which part of the reply became which component**, character by character.
 - **Why a block failed to parse**, and the retry it cost.
@@ -226,6 +239,9 @@ a2ui-spectra run --agent-url http://localhost:10002 -- node --import a2ui-spectr
 > **Rather keep your launch command?** Switch it on with one line of code instead: see the [Python](python/a2ui_spectra_instrumentation/README.md) and [TypeScript](typescript/instrumentation/README.md) wrappers' READMEs.
 
 > [!NOTE]
+> **On another SDK, or writing A2UI yourself?** The wrapper is for upstream's agent SDKs; everything else in Spectra works without it. An agent can report the A2UI step itself, as the turn record's [producers of the A2UI step](specification/turn_record/v0_1/docs/turn_record.md#producers-of-the-a2ui-step) describes.
+
+> [!NOTE]
 > **Your framework's own spans**, ADK's among them, join the same turn: which step made each call, and the tools that never cross the network. See [the recipe for a Python agent](docs/design/opentelemetry.md#the-recipe-for-a-python-agent).
 
 ## With a coding agent
@@ -253,14 +269,16 @@ Spectra is one local process at the edges every agent stack already has: the wir
   <img alt="Spectra at the edges of an agent. The viewer's message box sends a turn over A2A to Spectra's wire proxy, which opens the turn and passes it on to your agent. The agent's model calls go through the model proxy to Gemini, OpenAI or Anthropic, and its tool calls through the tool proxy to MCP servers and HTTP tools; each proxy records the call and passes it on as sent. The agent's OpenTelemetry spans go to the receiver over OTLP, and Spectra streams each turn live to the viewer." src="docs/design/diagrams/spectra.png">
 </picture>
 
-### Your keys stay yours
+### Your keys and your data
 
 Spectra runs on your machine and nothing is deployed. The API keys and other credentials your agent sends in headers and URL parameters are removed from everything it records, before it shows or saves anything. One sent inside a request's body, in a URL's path, or under a header name that does not say what it is, is recorded as sent; the rules are in [Model and tool calls](docs/design/model-and-tool-calls.md).
+
+Every turn is saved in `.a2ui-spectra/turns/`, which Spectra keeps out of git with a `.gitignore` of its own. A fixture is a turn you save into `a2ui-spectra-fixtures/`, a folder meant to be committed. It holds the prompts, tool results and user messages as sent, so review it before you commit it; [Replay and fixtures](docs/design/replay-and-fixtures.md) has the rest.
 
 ## What Spectra supports
 
 - **A2UI:** v0.9, v0.9.1 and v1.0, upstream's current and previous versions in [`versions.json`](https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json). Not v0.8.
-- **Transport:** A2A 0.3 and A2A 1.0, over JSON-RPC.
+- **Transport:** A2A 0.3 and A2A 1.0, over JSON-RPC, both a send and a stream over server-sent events.
 - **Model APIs read in full:** Gemini, OpenAI's Chat Completions and Responses, and Anthropic's Messages. Any other call is recorded raw.
 - **Upstream packages:** the published releases `0.1.0` was tested on: `a2ui-agent-sdk` 0.14.1, with `a2ui-core` 0.9.0 and `a2ui-adk` 0.5.0; `@a2ui/agent` 0.4.0; `@a2ui/web_core` 0.18.0, `@a2ui/react` 0.17.1, `@a2ui/lit` 0.17.1 and `@a2ui/angular` 0.18.0. Each package's range is in the [wrappers'](#opentelemetry-instrumentation) and the [preview adapters'](#preview-your-own-catalog) READMEs.
 - **OpenTelemetry, for the wrappers:** OpenTelemetry Python 1.x from 1.39.0, and OpenTelemetry JavaScript's 2.x line, not its 3.x yet. Each range is tested at its floor and at its published latest; the ranges are in the [Python](python/a2ui_spectra_instrumentation/README.md#what-it-supports) and [TypeScript](typescript/instrumentation/README.md#what-it-supports) wrappers' READMEs.
