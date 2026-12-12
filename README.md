@@ -258,7 +258,7 @@ The preview stays yours to look at.
 
 ### Install the skill
 
-Copy the folder into your coding agent's skills folder: for [Claude Code](https://code.claude.com/docs/en/skills), `.claude/skills/` in your project, or `~/.claude/skills/` for every project on the machine. It is in the [Agent Skills](https://agentskills.io/specification) format, and lives in this repository, not in Spectra's packages.
+The skill is in the [Agent Skills](https://agentskills.io/specification) format. Copy its folder into the skills folder your coding agent reads, in your project or for every project on the machine, as your agent's documentation gives it. It lives in this repository, not in Spectra's packages.
 
 ## How it works
 
