@@ -65,6 +65,8 @@ a2ui-spectra: A save in …/restaurant_finder restarts the agent. Set watch to f
 
 Send a message from the viewer's message box, and the turn arrives step by step. Saving a file in the folder restarts the agent. Ctrl-C stops Spectra and the agent.
 
+To send from your own app instead, point its host at the wire proxy in place of the agent's URL: the address after `Point a host at the wire proxy:`, `http://127.0.0.1:9821/` by default. Its turns are captured as the message box's are.
+
 A model base address your agent reads from its own `.env`, such as a gateway's, must also be set in the shell you start Spectra from. Spectra points the variable at its model proxy, and the proxy forwards to the value in its own environment, else to the provider's own API, with the key the agent sends; the lines at start say where each prefix forwards.
 
 For an agent already running, attach to it instead, and set the variables Spectra prints in the agent's shell before restarting the agent:
@@ -144,6 +146,18 @@ The binary also reads `A2UI_SPECTRA_PROVIDER_STAND_IN`, which makes an origin re
 | `$schema`                    | The schema's address, for your editor's completion and checks; Spectra ignores it                                        | The running tool also serves the schema at `GET /api/config.schema.json`                    |
 
 The file is read strictly. A `--config` file that does not exist, a file that is not valid JSON or does not hold an object, a setting of the wrong type, a key Spectra does not know, such as `header` for `headers`, a `watch` entry that names no path and a catalog path that does not load each stop Spectra at start with a message naming the file, the setting and the problem. Only the default file being absent is quiet. Spectra prints the file it read settings from, and the ids of the catalogs configured. The command line takes precedence over the file: `--agent-url` over `agent.url`, and a `--header` over the file's header of the same name.
+
+## When nothing shows up
+
+**Spectra waits for the agent's card.** The URL is wrong, the agent is not up yet, or the agent wants credentials. The waiting line says why, such as `it answered 404`. Give the agent's headers with `-H` or `agent.headers`.
+
+**The turn has no model calls.** The agent's model client did not reach the model proxy. A client whose endpoint is written in the code reads no variable: change it to read its base address from the variable, such as `OPENAI_BASE_URL`. Vertex AI is not redirected. Under `attach`, set the lines it printed in the agent's shell and restart the agent.
+
+**The model calls skip your gateway.** Set the gateway's address variable in the shell you start Spectra from too, as [First run](#first-run) says.
+
+**The turn has no tool calls.** Name each tool server's variable in the config file's `tools`. Tools that are functions in the agent's process are not seen at the network edge, and show through the agent's spans when its framework emits them.
+
+[Model and tool calls](../../docs/design/model-and-tool-calls.md#when-nothing-shows-up) has every case.
 
 ## Going deeper
 

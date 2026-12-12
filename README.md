@@ -137,15 +137,11 @@ a2ui-spectra run --agent-url http://localhost:10002 -- uv run .
 a2ui-spectra run --agent-url http://localhost:10002 -- node agent.js
 ```
 
-Through npm or PyPI, put `npx` or `uvx` in front: `npx a2ui-spectra run …`.
+- **Through npm or PyPI?** Put `npx` or `uvx` in front: `npx a2ui-spectra run …`.
+- **Agent behind auth?** Add its header: `-H "Authorization: Bearer $AGENT_TOKEN"`, or `agent.headers` in the config file.
+- **Starting the agent yourself?** Run `a2ui-spectra attach http://localhost:10002` instead, then set the variables it prints in the agent's shell and restart the agent.
 
-### 2. Send a message
-
-The viewer opens in your browser. Send a message from its message box, and the turn arrives step by step. A save in the folder restarts the agent; Ctrl-C stops both.
-
-### If your setup differs
-
-> [!TIP]
+> [!IMPORTANT]
 > **Model calls through a gateway?** Set the gateway's address variable, such as `OPENAI_BASE_URL`, in the shell you start Spectra from too, not only in the agent's `.env`. Otherwise Spectra's model proxy forwards to the provider's own API.
 >
 > ```sh
@@ -153,27 +149,11 @@ The viewer opens in your browser. Send a message from its message box, and the t
 >   a2ui-spectra run --agent-url http://localhost:10002 -- uv run .
 > ```
 
-> [!TIP]
-> **Starting the agent yourself?** Attach to it instead, then set the variables Spectra prints in the agent's shell and restart the agent:
->
-> ```sh
-> a2ui-spectra attach http://localhost:10002
-> ```
+### 2. Send a message
 
-> [!TIP]
-> **Model endpoint written in your code?** Its calls do not reach Spectra's model proxy. Read the base address from the variable your client knows, such as `OPENAI_BASE_URL`, instead. Vertex AI is not redirected.
+The viewer opens in your browser. Send a message from its message box, and the turn arrives step by step. A save in the folder restarts the agent; Ctrl-C stops both.
 
-> [!TIP]
-> **Testing from your own app?** Point your host at the wire proxy in place of the agent's URL, `http://127.0.0.1:9821/` by default; Spectra prints the address at start. Its turns are captured as the message box's are.
-
-> [!TIP]
-> **Agent behind auth?** Give the message box its headers, on the command line or as `agent.headers` in the config file:
->
-> ```sh
-> a2ui-spectra run -H "Authorization: Bearer $AGENT_TOKEN" --agent-url http://localhost:10002 -- uv run .
-> ```
-
-Every command, option and config setting is in [`tools/spectra/`](tools/spectra/README.md).
+Every command, option and config setting, sending from your own app, and what to do when nothing shows up are in [`tools/spectra/`](tools/spectra/README.md).
 
 ## Preview your own catalog
 
