@@ -63,11 +63,16 @@ The evidence is scattered across logs, the network and the browser, and every re
 
 ### With npm or PyPI
 
-npm needs Node 22 or later, and PyPI [uv](https://docs.astral.sh/uv/):
+**npm**, with Node 22 or later:
 
 ```sh
-npx a2ui-spectra   # npm
-uvx a2ui-spectra   # PyPI
+npx a2ui-spectra
+```
+
+**PyPI**, with [uv](https://docs.astral.sh/uv/):
+
+```sh
+uvx a2ui-spectra
 ```
 
 ### With the install script
