@@ -330,7 +330,7 @@ Upstream's three core samples are the headline targets. Agents found in the ecos
 - `samples/agent/adk/custom-components-example`: Python on ADK, upstream's Python SDK and A2A, calling Gemini through LiteLLM, with an MCP server over HTTP+SSE.
 - `samples/agent/node/restaurant_finder`: TypeScript on `@a2ui/agent`, `@a2ui/web_core`, `@a2a-js/sdk` and `@google/genai`.
 
-The demo shows the restaurant finder in Python and in TypeScript producing the same Spectra view.
+The demo runs on a sample agent in this repository, with a catalog of its own: a wrong surface found and fixed.
 
 A2UIVerse is Spectra's first adopter, and Spectra is tested against its agents too.
 
@@ -403,17 +403,17 @@ What each kind of agent gets in v1:
 9. **Upstream v1.0 and supported versions:** the upgrade to upstream's v1.0 as its current version; which protocol versions and which upstream SDKs Spectra supports; the basic root README.
 10. **Shipping:** Spectra made release-ready, nothing published: the binary for five platforms, packaged for npm, PyPI and GitHub releases, with the install scripts; the release workflow and its rehearsal; the install steps in the root README.
 11. **The release:** `0.1.0` published on upstream's npm and PyPI releases, the pin at the commit they were cut from; turn record `v0.1` closed.
-12. **The case:** the demo, with the restaurant finder in Python and in TypeScript producing the same view and a real misfit found and fixed in minutes; the demo in the root README; the contribution rule; the proposal as a GitHub Discussion.
+12. **The case:** the demo, a common mistake in a sample agent's prompt found and fixed, as a video; the demo in the root README; the contribution rule; the pull request that lists Spectra on upstream's Community Projects page, and the Show and tell post.
 
 ### After v1: widen coverage and propose the hook
 
-- **Widen coverage,** whatever the answer to the proposal:
+- **Widen coverage,** whatever upstream's answer on the hook:
   - AG-UI first, then MCP as transport, REST and WebSockets;
   - MCP over stdio, HTTPS interception, an OTLP/gRPC receiver;
   - the Dart wrapper, the Flutter and SwiftUI preview adapters;
   - the features listed under [After v1](#after-v1);
   - Homebrew and `dart pub global`.
-- **Propose the hook,** once the community accepts:
+- **Propose the hook:** raised as an issue on upstream once the listing pull request is merged, and then, once the community accepts:
   - the design, likely as an upstream blueprint (upstream's language-agnostic design docs that each language's SDK implements), carrying the turn record spec as the shared convention;
   - one PR each to the Python, TypeScript and Dart SDKs, plus test data in upstream's `conformance/` suite.
 - **Retire the wrappers:** Spectra detects the native hook and stops wrapping.
@@ -429,8 +429,8 @@ What each kind of agent gets in v1:
 - **Licence:** Apache 2.0, the same as upstream.
 - **Home until the move:** `a2ui-spectra` on the personal GitHub account, outside the proposed `a2uiverse` GitHub organization.
 - **Contributions:** upstream contributions require Google's Contributor License Agreement, and code from an outside contributor can move upstream only if that contributor has signed it. Until the move, no outside code is merged. Issues and discussion are welcome.
-- **The proposal:** a GitHub Discussion, a route upstream's roadmap gives for proposing features ("propose features … on GitHub and in GitHub Discussions"). It also asks for a listing in the "Dev tools" table of upstream's `samples/README.md`.
-- **What "the community accepts" means:** a maintainer's positive reply in the Discussion, agreeing the hook is worth a blueprint. It gates proposing the hook only.
+- **The listing:** a pull request that adds Spectra to upstream's Community Projects page, `docs/site/src/content/docs/ecosystem/renderers.mdx`, by the page's own steps to submit a project, with a post in upstream's GitHub Discussions, in Show and tell. The post asks for nothing.
+- **What "the community accepts" means:** a maintainer's positive reply on the issue that raises the hook on upstream, agreeing the hook is worth a blueprint. It gates proposing the hook only.
 - **Distribution after the move:** the one workspace under upstream's `tools/`, the Composer, is private and unpublished, and the `a2ui` CLI ships as pre-built binaries on GitHub releases and on pub.dev. How Spectra ships after the move is upstream's decision.
 
 ## Open
