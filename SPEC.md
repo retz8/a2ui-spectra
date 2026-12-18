@@ -402,7 +402,7 @@ What each kind of agent gets in v1:
 8. **The dev loop:** agent restart and logs, restart on save, re-run the last turn, the preview reloading from the catalog's dev server.
 9. **Upstream v1.0 and supported versions:** the upgrade to upstream's v1.0 as its current version; which protocol versions and which upstream SDKs Spectra supports; the basic root README.
 10. **Shipping:** Spectra made release-ready, nothing published: the binary for five platforms, packaged for npm, PyPI and GitHub releases, with the install scripts; the release workflow and its rehearsal; the install steps in the root README.
-11. **The release:** `0.1.0` published, once upstream's npm releases carry what the binary embeds; turn record `v0.1` closed.
+11. **The release:** `0.1.0` published on upstream's npm and PyPI releases, the pin at the commit they were cut from; turn record `v0.1` closed.
 12. **The case:** the demo, with the restaurant finder in Python and in TypeScript producing the same view and a real misfit found and fixed in minutes; the demo in the root README; the contribution rule; the proposal as a GitHub Discussion.
 
 ### After v1: widen coverage and propose the hook
