@@ -22,9 +22,9 @@
   <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#what-spectra-supports">Supports</a> · <a href="#how-each-part-works">Design docs</a> · <a href="#contributing">Contributing</a>
 </p>
 
-![The mail sample agent under Spectra: a message sent from the viewer, the turn's steps arriving one by one, the model calls, the tool call and the A2UI messages, the turn ending with 2 problems, and the preview drawing the inbox with no senders](docs/images/mail-turn.gif)
+![A message sent to upstream's Python restaurant finder from Spectra's viewer: the model call, the tool call and the A2UI messages arrive as steps while the surface draws itself in the preview](docs/images/turn.gif)
 
-<sub>The mail sample agent in this repository, on Gemini: one turn arriving step by step, and the inbox it drew, with no senders, which Spectra names as two problems. <a href="https://cdn.jsdelivr.net/gh/retz8/a2ui-spectra@main/docs/images/spectra-demo.mp4">The full video</a>, 1 min 40 s, follows them to the line of the prompt behind them, and to the fix.</sub>
+<sub>The Python restaurant finder from upstream, the A2UI repository, on Gemini, at four times speed. <a href="https://cdn.jsdelivr.net/gh/retz8/a2ui-spectra@main/docs/images/spectra-demo.mp4">A demo video</a>, 1 min 40 s, on the mail sample agent in this repository: a surface drawn wrong, the problem Spectra names followed to the line of the prompt behind it, the fix run again and replayed for free.</sub>
 
 ## Why
 
