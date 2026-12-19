@@ -24,7 +24,7 @@
 
 ![The mail sample agent under Spectra: a message sent from the viewer, the turn's steps arriving one by one, the model calls, the tool call and the A2UI messages, the turn ending with 2 problems, and the preview drawing the inbox with no senders](docs/images/mail-turn.gif)
 
-<sub>The mail sample agent in this repository, on Gemini: one turn arriving step by step, and the inbox it drew, with no senders, which Spectra names as two problems. <a href="https://github.com/user-attachments/assets/231d8d1d-b26e-42f9-9f56-8f9a0aabfbe1">The full video</a>, 1 min 40 s, follows them to the line of the prompt behind them, and to the fix.</sub>
+<sub>The mail sample agent in this repository, on Gemini: one turn arriving step by step, and the inbox it drew, with no senders, which Spectra names as two problems. <a href="https://cdn.jsdelivr.net/gh/retz8/a2ui-spectra@main/docs/images/spectra-demo.mp4">The full video</a>, 1 min 40 s, follows them to the line of the prompt behind them, and to the fix.</sub>
 
 ## Why
 
