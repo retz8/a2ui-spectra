@@ -1,0 +1,834 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/retz8/a2ui-spectra/blob/main/samples/mail/catalog/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Mail sample catalog",
+  "description": "The mail sample's catalog: a mail app's components in Material 3 — surfaces, cards, stacks, text, glyphs, tags, avatars and lists of rows — with the basic catalog's functions. Every component shows; none is pressed or typed into.",
+  "catalogId": "https://github.com/retz8/a2ui-spectra/blob/main/samples/mail/catalog/catalog.json",
+  "components": {
+    "SurfaceContainer": {
+      "type": "object",
+      "description": "A surface holding one child: the ground a view is drawn on. `container` picks the tier — `lowest` is the brightest in the light theme and the usual surface for a list of messages; `low` is the tinted ground around it; `high` and `highest` are for raised or emphasised areas.",
+      "properties": {
+        "component": {
+          "const": "SurfaceContainer"
+        },
+        "child": {
+          "$ref": "common_types.json#/$defs/ComponentId",
+          "description": "The id of the one component this surface holds, usually a Stack."
+        },
+        "container": {
+          "type": "string",
+          "enum": ["lowest", "low", "default", "high", "highest"],
+          "description": "The surface tier.",
+          "default": "lowest"
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["none", "small", "medium", "large", "extraLarge"],
+          "description": "The corner rounding: 0, 8, 12, 16 or 28 px.",
+          "default": "large"
+        },
+        "padding": {
+          "type": "string",
+          "enum": ["none", "small", "medium", "large"],
+          "description": "The space inside the edge: 0, 8, 16 or 24 px.",
+          "default": "medium"
+        },
+        "elevation": {
+          "type": "string",
+          "enum": ["level0", "level1", "level2", "level3"],
+          "description": "The shadow under the surface; `level0` is flat.",
+          "default": "level0"
+        }
+      },
+      "required": ["component", "child"]
+    },
+    "Card": {
+      "type": "object",
+      "description": "A card holding one child: a self-contained block such as a summary or a notice. `outlined` is a bordered card, `elevated` a raised one, `filled` a tinted one.",
+      "properties": {
+        "component": {
+          "const": "Card"
+        },
+        "child": {
+          "$ref": "common_types.json#/$defs/ComponentId",
+          "description": "The id of the one component this card holds, usually a Stack."
+        },
+        "variant": {
+          "type": "string",
+          "enum": ["elevated", "filled", "outlined"],
+          "description": "The card style.",
+          "default": "outlined"
+        }
+      },
+      "required": ["component", "child"]
+    },
+    "Stack": {
+      "type": "object",
+      "description": "Lays its children out in a column or a row, with a gap between them.",
+      "properties": {
+        "component": {
+          "const": "Stack"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The components laid out, in order: a static list of ids, or a template over a bound array."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["vertical", "horizontal"],
+          "description": "A column or a row.",
+          "default": "vertical"
+        },
+        "gap": {
+          "type": "string",
+          "enum": ["none", "xs", "sm", "md", "lg", "xl"],
+          "description": "The space between children: 0, 4, 8, 12, 16 or 24 px.",
+          "default": "sm"
+        },
+        "align": {
+          "type": "string",
+          "enum": ["stretch", "start", "center", "end", "baseline"],
+          "description": "Alignment across the direction. Defaults to `stretch` in a column and `center` in a row."
+        },
+        "justify": {
+          "type": "string",
+          "enum": ["start", "center", "end", "spaceBetween"],
+          "description": "Distribution along the direction; `spaceBetween` pushes the first and last children to the ends.",
+          "default": "start"
+        },
+        "wrap": {
+          "type": "boolean",
+          "description": "Whether a row wraps onto further lines when it runs out of width.",
+          "default": false
+        },
+        "padding": {
+          "type": "string",
+          "enum": ["none", "sm", "md", "lg"],
+          "description": "The space inside the stack's edge: none; 8 px above and below with 16 px at the sides, the inset of a list row's content; 16 px; or 24 px.",
+          "default": "none"
+        }
+      },
+      "required": ["component", "children"]
+    },
+    "Divider": {
+      "type": "object",
+      "description": "A hairline separating two sections.",
+      "properties": {
+        "component": {
+          "const": "Divider"
+        },
+        "inset": {
+          "type": "string",
+          "enum": ["none", "start", "middle"],
+          "description": "Full width, inset 16 px at the start, or inset 16 px on both sides.",
+          "default": "none"
+        }
+      },
+      "required": ["component"]
+    },
+    "Text": {
+      "type": "object",
+      "description": "A run of text in a type role. `titleLarge` is a view's title; `titleSmall` a section heading; `bodyMedium` is the default for content; `bodySmall` and the `label` roles are for times, counts and captions.",
+      "properties": {
+        "component": {
+          "const": "Text"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The text to show."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "displaySmall",
+            "headlineLarge",
+            "headlineMedium",
+            "headlineSmall",
+            "titleLarge",
+            "titleMedium",
+            "titleSmall",
+            "bodyLarge",
+            "bodyMedium",
+            "bodySmall",
+            "labelLarge",
+            "labelMedium",
+            "labelSmall"
+          ],
+          "description": "The type role: size, line height and weight together.",
+          "default": "bodyMedium"
+        },
+        "weight": {
+          "type": "string",
+          "enum": ["regular", "medium", "bold"],
+          "description": "Overrides the role's weight; `bold` marks something unread or needing attention."
+        },
+        "color": {
+          "type": "string",
+          "enum": ["onSurface", "onSurfaceVariant", "primary", "error", "inherit"],
+          "description": "The colour role: `onSurface` for content, `onSurfaceVariant` for secondary text, `primary` for a link-like accent, `error` for a failure.",
+          "default": "onSurface"
+        },
+        "maxLines": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Clamps the text to this many lines, ending in an ellipsis; the full text shows on hover."
+        }
+      },
+      "required": ["component", "text"]
+    },
+    "Icon": {
+      "type": "object",
+      "description": "A system glyph. Use one where it tells rows apart or names a field, not as decoration.",
+      "properties": {
+        "component": {
+          "const": "Icon"
+        },
+        "name": {
+          "type": "string",
+          "enum": [
+            "add",
+            "archive",
+            "arrow_back",
+            "attach_file",
+            "check",
+            "check_circle",
+            "chevron_left",
+            "chevron_right",
+            "close",
+            "draft",
+            "drafts",
+            "edit",
+            "error",
+            "expand_less",
+            "expand_more",
+            "forward",
+            "group",
+            "inbox",
+            "info",
+            "label",
+            "label_important",
+            "mail",
+            "mark_email_read",
+            "mark_email_unread",
+            "more_vert",
+            "person",
+            "refresh",
+            "reply",
+            "reply_all",
+            "schedule",
+            "search",
+            "sell",
+            "star",
+            "warning"
+          ],
+          "description": "The glyph."
+        },
+        "filled": {
+          "type": "boolean",
+          "description": "Whether the glyph is drawn filled rather than outlined.",
+          "default": false
+        },
+        "size": {
+          "type": "string",
+          "enum": ["small", "medium", "large"],
+          "description": "The glyph size: 18, 20 or 24 px.",
+          "default": "large"
+        },
+        "color": {
+          "type": "string",
+          "enum": ["onSurface", "onSurfaceVariant", "primary", "error", "inherit"],
+          "description": "The colour role.",
+          "default": "onSurfaceVariant"
+        }
+      },
+      "required": ["component", "name"]
+    },
+    "Tag": {
+      "type": "object",
+      "description": "A label's name in a small tinted tag, set beside what it labels, such as a thread's subject. Not interactive.",
+      "properties": {
+        "component": {
+          "const": "Tag"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The label's name."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["neutral", "primary", "error"],
+          "description": "The tag's tint.",
+          "default": "neutral"
+        }
+      },
+      "required": ["component", "text"]
+    },
+    "Avatar": {
+      "type": "object",
+      "description": "A person's initial in a filled circle: the first letter of their name, or of an address.",
+      "properties": {
+        "component": {
+          "const": "Avatar"
+        },
+        "name": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The person's name or address; also the avatar's accessible name."
+        },
+        "size": {
+          "type": "string",
+          "enum": ["small", "medium", "large"],
+          "description": "The diameter: 24, 32 or 40 px.",
+          "default": "large"
+        }
+      },
+      "required": ["component", "name"]
+    },
+    "List": {
+      "type": "object",
+      "description": "A list of ListItem rows, each with its supporting content beneath its headline, e.g. the threads of an inbox or the messages of a thread.",
+      "properties": {
+        "component": {
+          "const": "List"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "The rows: ListItem ids, or a template over a bound array."
+        },
+        "dividers": {
+          "type": "boolean",
+          "description": "Whether a hairline separates the rows.",
+          "default": false
+        }
+      },
+      "required": ["component", "children"]
+    },
+    "ListItem": {
+      "type": "object",
+      "description": "One row of a List. `headline` leads the row, with `meta` at the far end of its line (such as a time) and `supporting` content beneath it (such as a subject and a snippet). `leading` and `trailing` hold small visuals.",
+      "properties": {
+        "component": {
+          "const": "ListItem"
+        },
+        "headline": {
+          "$ref": "common_types.json#/$defs/ComponentId",
+          "description": "The row's first line, usually a Text: the sender of a thread, the name of a label."
+        },
+        "supporting": {
+          "$ref": "common_types.json#/$defs/ComponentId",
+          "description": "What sits under the headline, usually a Stack of Text: a subject and a snippet."
+        },
+        "meta": {
+          "$ref": "common_types.json#/$defs/ComponentId",
+          "description": "A short value at the end of the first line, usually a Text: a time or a count."
+        },
+        "leading": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "Visuals before the content, in order: an Avatar or an Icon."
+        },
+        "trailing": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "Values after the content, in order: Tags or an Icon."
+        },
+        "selected": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "Whether the row is selected, drawn on a tinted background."
+        }
+      },
+      "required": ["component", "headline"]
+    }
+  },
+  "functions": {
+    "required": {
+      "type": "object",
+      "description": "Checks that the value is not null, undefined, or empty.",
+      "returnType": "validationResult",
+      "properties": {
+        "@call": {
+          "const": "required"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "description": "The value to check."
+            }
+          },
+          "required": ["value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "regex": {
+      "type": "object",
+      "description": "Checks that the value matches a regular expression string.",
+      "returnType": "validationResult",
+      "properties": {
+        "@call": {
+          "const": "regex"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicString"
+            },
+            "pattern": {
+              "type": "string",
+              "description": "The regular expression to search for in the value. Uses the A2UI regex dialect: a portable subset of ECMAScript pattern syntax in Unicode mode with no flags. Matching is case-sensitive, '.' excludes line terminators, and '^' and '$' match only at the ends of the value. Backreferences, lookbehind, named groups and '\\p{...}' are not allowed. Patterns longer than 256 code points or that could backtrack catastrophically are rejected."
+            }
+          },
+          "required": ["value", "pattern"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "length": {
+      "type": "object",
+      "description": "Checks string length constraints.",
+      "returnType": "validationResult",
+      "properties": {
+        "@call": {
+          "const": "length"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicString"
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The minimum allowed length."
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "The maximum allowed length."
+            }
+          },
+          "required": ["value"],
+          "anyOf": [
+            {
+              "required": ["min"]
+            },
+            {
+              "required": ["max"]
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "numeric": {
+      "type": "object",
+      "description": "Checks numeric range constraints.",
+      "returnType": "validationResult",
+      "properties": {
+        "@call": {
+          "const": "numeric"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicNumber"
+            },
+            "min": {
+              "type": "number",
+              "description": "The minimum allowed value."
+            },
+            "max": {
+              "type": "number",
+              "description": "The maximum allowed value."
+            }
+          },
+          "required": ["value"],
+          "anyOf": [
+            {
+              "required": ["min"]
+            },
+            {
+              "required": ["max"]
+            }
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "email": {
+      "type": "object",
+      "description": "Checks that the value is a valid email address.",
+      "returnType": "validationResult",
+      "properties": {
+        "@call": {
+          "const": "email"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicString"
+            }
+          },
+          "required": ["value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "formatString": {
+      "type": "object",
+      "description": "Performs string interpolation of data model values and other functions in the catalog functions list and returns the resulting string. The value string can contain interpolated expressions in the `${expression}` format. Supported expression types include: JSON Pointer paths to the data model (e.g., `${/absolute/path}` or `${relative/path}`), and renderer-side function calls (e.g., `${now()}`). Function arguments must be named (e.g., `${formatDate(value:${/currentDate}, format:'MM-dd')}`). To include a literal `${` sequence, escape it as `\\${`.",
+      "returnType": "string",
+      "properties": {
+        "@call": {
+          "const": "formatString"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicString"
+            }
+          },
+          "required": ["value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "formatNumber": {
+      "type": "object",
+      "description": "Formats a number with the specified grouping and decimal precision.",
+      "returnType": "string",
+      "properties": {
+        "@call": {
+          "const": "formatNumber"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "The number to format."
+            },
+            "decimals": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+            },
+            "grouping": {
+              "$ref": "common_types.json#/$defs/DynamicBoolean",
+              "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+            }
+          },
+          "required": ["value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "formatCurrency": {
+      "type": "object",
+      "description": "Formats a number as a currency string.",
+      "returnType": "string",
+      "properties": {
+        "@call": {
+          "const": "formatCurrency"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "The monetary amount."
+            },
+            "currency": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "The ISO 4217 currency code (e.g., 'USD', 'EUR')."
+            },
+            "decimals": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "Optional. The number of decimal places to show. Defaults to 0 or 2 depending on locale."
+            },
+            "grouping": {
+              "$ref": "common_types.json#/$defs/DynamicBoolean",
+              "description": "Optional. If true, uses locale-specific grouping separators (e.g. '1,000'). If false, returns raw digits (e.g. '1000'). Defaults to true."
+            }
+          },
+          "required": ["currency", "value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "formatDate": {
+      "type": "object",
+      "description": "Formats a timestamp into a string using a pattern.",
+      "returnType": "string",
+      "properties": {
+        "@call": {
+          "const": "formatDate"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicValue",
+              "description": "The date to format."
+            },
+            "format": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "A Unicode TR35 date pattern string.\n\nToken Reference:\n- Year: 'yy' (26), 'yyyy' (2026)\n- Month: 'M' (1), 'MM' (01), 'MMM' (Jan), 'MMMM' (January)\n- Day: 'd' (1), 'dd' (01), 'E' (Tue), 'EEEE' (Tuesday)\n- Hour (12h): 'h' (1-12), 'hh' (01-12) - requires 'a' for AM/PM\n- Hour (24h): 'H' (0-23), 'HH' (00-23) - Military Time\n- Minute: 'mm' (00-59)\n- Second: 'ss' (00-59)\n- Period: 'a' (AM/PM)\n\nExamples:\n- 'MMM dd, yyyy' -> 'Jan 16, 2026'\n- 'HH:mm' -> '14:30' (Military)\n- 'h:mm a' -> '2:30 PM'\n- 'EEEE, d MMMM' -> 'Friday, 16 January'"
+            }
+          },
+          "required": ["format", "value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "pluralize": {
+      "type": "object",
+      "description": "Returns a localized string based on the Common Locale Data Repository (CLDR) plural category of the count (zero, one, two, few, many, other). Requires an 'other' fallback. For English, just use 'one' and 'other'.",
+      "returnType": "string",
+      "properties": {
+        "@call": {
+          "const": "pluralize"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicNumber",
+              "description": "The numeric value used to determine the plural category."
+            },
+            "zero": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "String for the 'zero' category (e.g., 0 items)."
+            },
+            "one": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "String for the 'one' category (e.g., 1 item)."
+            },
+            "two": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "String for the 'two' category (used in Arabic, Welsh, etc.)."
+            },
+            "few": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "String for the 'few' category (e.g., small groups in Slavic languages)."
+            },
+            "many": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "String for the 'many' category (e.g., large groups in various languages)."
+            },
+            "other": {
+              "$ref": "common_types.json#/$defs/DynamicString",
+              "description": "The default/fallback string (used for general plural cases)."
+            }
+          },
+          "required": ["value", "other"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "openUrl": {
+      "type": "object",
+      "description": "Opens the specified URL in a browser or handler (requires user activation). This function has no return value.",
+      "returnType": "void",
+      "requiresUserActivation": true,
+      "properties": {
+        "@call": {
+          "const": "openUrl"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "description": "The URL to open.",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "$ref": "common_types.json#/$defs/DataBinding"
+                },
+                {
+                  "$ref": "common_types.json#/$defs/FunctionCall"
+                }
+              ]
+            }
+          },
+          "required": ["url"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "and": {
+      "type": "object",
+      "description": "Performs a logical AND operation on a list of boolean values.",
+      "returnType": "boolean",
+      "properties": {
+        "@call": {
+          "const": "and"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "description": "The list of boolean values to evaluate.",
+              "items": {
+                "$ref": "common_types.json#/$defs/DynamicBoolean"
+              },
+              "minItems": 2
+            }
+          },
+          "required": ["values"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "or": {
+      "type": "object",
+      "description": "Performs a logical OR operation on a list of boolean values.",
+      "returnType": "boolean",
+      "properties": {
+        "@call": {
+          "const": "or"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "array",
+              "description": "The list of boolean values to evaluate.",
+              "items": {
+                "$ref": "common_types.json#/$defs/DynamicBoolean"
+              },
+              "minItems": 2
+            }
+          },
+          "required": ["values"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    },
+    "not": {
+      "type": "object",
+      "description": "Performs a logical NOT operation on a boolean value.",
+      "returnType": "boolean",
+      "properties": {
+        "@call": {
+          "const": "not"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "common_types.json#/$defs/DynamicBoolean",
+              "description": "The boolean value to negate."
+            }
+          },
+          "required": ["value"],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": ["@call", "args"]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/SurfaceContainer"
+        },
+        {
+          "$ref": "#/components/Card"
+        },
+        {
+          "$ref": "#/components/Stack"
+        },
+        {
+          "$ref": "#/components/Divider"
+        },
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/Icon"
+        },
+        {
+          "$ref": "#/components/Tag"
+        },
+        {
+          "$ref": "#/components/Avatar"
+        },
+        {
+          "$ref": "#/components/List"
+        },
+        {
+          "$ref": "#/components/ListItem"
+        }
+      ]
+    },
+    "anyFunction": {
+      "oneOf": [
+        {
+          "$ref": "#/functions/required"
+        },
+        {
+          "$ref": "#/functions/regex"
+        },
+        {
+          "$ref": "#/functions/length"
+        },
+        {
+          "$ref": "#/functions/numeric"
+        },
+        {
+          "$ref": "#/functions/email"
+        },
+        {
+          "$ref": "#/functions/formatString"
+        },
+        {
+          "$ref": "#/functions/formatNumber"
+        },
+        {
+          "$ref": "#/functions/formatCurrency"
+        },
+        {
+          "$ref": "#/functions/formatDate"
+        },
+        {
+          "$ref": "#/functions/pluralize"
+        },
+        {
+          "$ref": "#/functions/openUrl"
+        },
+        {
+          "$ref": "#/functions/and"
+        },
+        {
+          "$ref": "#/functions/or"
+        },
+        {
+          "$ref": "#/functions/not"
+        }
+      ]
+    }
+  }
+}

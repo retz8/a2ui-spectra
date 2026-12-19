@@ -1,0 +1,114 @@
+{
+  "threads": [
+    {
+      "id": "19829cbece7facf1",
+      "sender": "Mei Silva",
+      "subject": "Re: Notes ahead of the design review: agenda view",
+      "snippet": "Will do. I'll bring the tokens and a side-by-side of the 24px and 32px gaps between the regions. One question for the room: when you go back to the agenda, should the merged table keep its sort?",
+      "time": "12:41",
+      "unread": true,
+      "labels": [
+        {
+          "name": "Design"
+        }
+      ]
+    },
+    {
+      "id": "1956e7633ba626aa",
+      "sender": "Alex Bergman",
+      "subject": "Could you review #8 before quarter planning?",
+      "snippet": "Hey, Could you take a look at #8 today? I'd like to show the effort split at quarter planning tomorrow at 10, and it would be good to have your review on it first.",
+      "time": "11:30",
+      "unread": true,
+      "labels": [
+        {
+          "name": "Platform"
+        }
+      ]
+    },
+    {
+      "id": "19fd40c07b154538",
+      "sender": "Mei Silva",
+      "subject": "CI failing on the effort-split branch",
+      "snippet": "Morning! The latest run on effort-split failed in lint-format. Prettier flagged src/config.ts, so it looks like formatting, not the tests. Want me to push a fix?",
+      "time": "11:05",
+      "unread": true,
+      "labels": [
+        {
+          "name": "Platform"
+        }
+      ]
+    },
+    {
+      "id": "19b6cefab66744cf",
+      "sender": "Clara Moreau",
+      "subject": "Numbers for the 11:30 budget sync",
+      "snippet": "Hi, Ahead of our 11:30, I've put the Q4 numbers in the budget sheet. Everything is in except the model spend. Could you bring an estimate for October, even a rough one? Thanks, Clara",
+      "time": "10:48",
+      "unread": true,
+      "labels": []
+    },
+    {
+      "id": "1a07c51e2f3b9d40",
+      "sender": "Nora Kowalski",
+      "subject": "Automatic reply: Doc for quarter planning on Sep 20",
+      "snippet": "Thanks for your message. I'm away from Sep 18 and back on Sep 21, with limited access to email. For anything urgent on the agenda view, please reach Idris Haddad. Nora",
+      "time": "Sep 18",
+      "unread": false,
+      "labels": []
+    },
+    {
+      "id": "1a07c3b6d8e2f115",
+      "sender": "Tomas Lindqvist",
+      "subject": "Doc for quarter planning on Sep 20",
+      "snippet": "Hi all, Here's the draft doc for quarter planning on Sep 20 at 10:00. Alex, Hana, please add your team's top three priorities by the end of the day. I've left a section for the product roadmap.",
+      "time": "Sep 18",
+      "unread": false,
+      "labels": []
+    },
+    {
+      "id": "1a07b2c94e6d7a08",
+      "sender": "Omar Ferreira",
+      "subject": "Recap: vendor sync",
+      "snippet": "Hi, Thanks for joining the vendor sync. A quick recap: - The five vendor contracts are in, each signed for a year. - Invoices go to the shared billing address. - Next check-in in two weeks.",
+      "time": "Sep 18",
+      "unread": false,
+      "labels": []
+    },
+    {
+      "id": "1a079f0d3c5b8e21",
+      "sender": "Sara Vasquez",
+      "subject": "Re: Moving our 1:1",
+      "snippet": "Perfect, see you then. I'll update the invite. Sara",
+      "time": "Sep 18",
+      "unread": false,
+      "labels": []
+    },
+    {
+      "id": "1a0761e8b4a2c937",
+      "sender": "Priya Nakamura",
+      "subject": "Re: Standup follow-up: PLAT-5",
+      "snippet": "Great, I'll move it to In Review and ask Jonas to take a look. Priya",
+      "time": "Sep 18",
+      "unread": false,
+      "labels": [
+        {
+          "name": "Platform"
+        }
+      ]
+    },
+    {
+      "id": "1a06e27c9f1d4b56",
+      "sender": "Lanternfly Hosting",
+      "subject": "Your receipt for September",
+      "snippet": "Thanks for your payment. Plan: Team, monthly Amount: $48.00 Paid on: Sep 17, 2026 You can download past receipts from your billing page. Lanternfly Hosting",
+      "time": "Sep 17",
+      "unread": false,
+      "labels": [
+        {
+          "name": "Receipts"
+        }
+      ]
+    }
+  ]
+}

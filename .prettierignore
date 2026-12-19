@@ -36,3 +36,6 @@ tools/spectra/scripts/notices_by_hand.md
 
 # The drawn diagrams' sources, as the stack-diagram skill writes them, beside their rendered PNGs
 docs/design/diagrams/*.html
+
+# The mail sample's npm lockfile, kept as npm writes it
+samples/mail/package-lock.json

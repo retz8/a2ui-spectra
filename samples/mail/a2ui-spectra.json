@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/retz8/a2ui-spectra/v0.1.0/tools/spectra/src/config.schema.json",
+  "agent": {"url": "http://127.0.0.1:10040"},
+  "catalogs": ["catalog/catalog.json"],
+  "preview": ["http://localhost:10042/"],
+  "tools": [{"variable": "MAIL_SERVER_URL", "url": "http://127.0.0.1:10041/mcp"}],
+  "watch": ["agent"]
+}
