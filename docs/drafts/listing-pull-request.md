@@ -34,14 +34,16 @@ Everything below this line is the pull request's body.
 
 Adds a **Developer tools** section to the Community Projects page (`docs/site/src/content/docs/ecosystem/renderers.mdx`), between "Catalogs and component libraries" and "Related generative UI projects", with one row: [Spectra](https://github.com/retz8/a2ui-spectra).
 
-Spectra is a debugging and observation tool for the developer of an A2UI agent. It runs as one local process beside the agent and shows each turn on one screen: the exact model request and response, the tool calls, the A2UI messages, their checks against the schema and the catalog, and a live preview. A turn can be saved and replayed with every model and tool call answered from the record.
+**Spectra** is a debugging and observation tool for the developer of an A2UI agent. It runs as one local process beside the agent and shows each turn on one screen: the exact model request and response, the tool calls, the A2UI messages, their checks against the schema and the catalog, and a live preview. A turn can be saved and replayed with every model and tool call answered from the record.
+
+![One turn of a mail agent in Spectra's viewer: its steps, the model calls, the tool call and the A2UI messages, on the left; the preview and the component tree on the right; the two problems Spectra's binding check names on the createSurface message below](https://raw.githubusercontent.com/retz8/a2ui-spectra/main/docs/images/mail-turn-light.png)
 
 The section is new because none of the page's four sections holds a tool, while the page's description ("…and tools built around the A2UI protocol") and its steps to submit ("a renderer, library, or tool") name tools. Its columns follow the other tables', with "Works with" in place of "Platform".
 
 **Listing criteria**
 
 1. **Open source:** Apache-2.0 ([LICENSE](https://github.com/retz8/a2ui-spectra/blob/main/LICENSE)).
-2. **Protocol versions:** v1.0, v0.9.1 and v0.9; v0.8 is not supported. Stated in the README's [What Spectra supports](https://github.com/retz8/a2ui-spectra#what-spectra-supports).
+2. **Protocol versions:** v1.0, v0.9.1 and v0.9. Stated in the README's [What Spectra supports](https://github.com/retz8/a2ui-spectra#what-spectra-supports).
 3. **Core components:** not a client renderer. Its built-in preview draws the basic catalog with the official `@a2ui/react` renderer.
 4. **Install and example:** `npx a2ui-spectra` or `uvx a2ui-spectra`, or an install script, in the README's [Install](https://github.com/retz8/a2ui-spectra#install); a runnable sample agent in [`samples/mail/`](https://github.com/retz8/a2ui-spectra/tree/main/samples/mail), started in five commands in [First run](https://github.com/retz8/a2ui-spectra#first-run).
 5. **Maintenance:** active; `0.1.0` was released on 2026-12-18.
