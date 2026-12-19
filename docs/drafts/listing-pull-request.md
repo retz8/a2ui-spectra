@@ -45,7 +45,9 @@ Adds a **Developer tools** section to the Community Projects page (`docs/site/sr
 - **Preview it:** the surface drawn live, with the basic catalog or the developer's own renderer.
 - **Record and replay it:** a saved turn runs again with every model and tool call answered from the record.
 
-<img alt="One turn of a mail agent in Spectra's viewer: its steps, the model calls, the tool call and the A2UI messages, on the left; the preview and the component tree on the right; the two problems Spectra's binding check names on the createSurface message below" src="https://raw.githubusercontent.com/retz8/a2ui-spectra/main/docs/images/mail-turn-light.png" width="640">
+<p align="center">
+  <img alt="One turn of a mail agent in Spectra's viewer: its steps, the model calls, the tool call and the A2UI messages, on the left; the preview and the component tree on the right; the two problems Spectra's binding check names on the createSurface message below" src="https://raw.githubusercontent.com/retz8/a2ui-spectra/main/docs/images/mail-turn-light.png" width="840">
+</p>
 
 ## Listing criteria
 
