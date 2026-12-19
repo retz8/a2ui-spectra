@@ -30,12 +30,24 @@ Or `uvx a2ui-spectra`, from PyPI. **Nothing is added to your agent's code.**
 
 ### What you get
 
-|                          |                                                                                                                                                        |
-| :----------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **See every turn**       | The **exact model request**, the raw reply, every tool call and the A2UI messages, step by step, with tokens and cost.                                 |
-| **Check it**             | Each response against its schema and **your catalog**: unknown components, child ids that point nowhere, loops, bindings the data model never fills.   |
-| **Preview it**           | The surface drawn live, with **your own components and renderer**. Press a button and see the exact action your agent would receive.                   |
-| **Record and replay it** | Save a turn as a JSON file and **replay it for free**, every model and tool call answered from the record. `a2ui-spectra test` replays them all in CI. |
+<table>
+  <tr>
+    <td><b>See every turn</b></td>
+    <td>The <b>exact model request</b>, the raw reply, every tool call and the A2UI messages, step by step, with tokens and cost.</td>
+  </tr>
+  <tr>
+    <td><b>Check it</b></td>
+    <td>Each response against its schema and <b>your catalog</b>: unknown components, child ids that point nowhere, loops, bindings the data model never fills.</td>
+  </tr>
+  <tr>
+    <td><b>Preview it</b></td>
+    <td>The surface drawn live, with <b>your own components and renderer</b>. Press a button and see the exact action your agent would receive.</td>
+  </tr>
+  <tr>
+    <td><b>Record and replay it</b></td>
+    <td>Save a turn as a JSON file and <b>replay it for free</b>, every model and tool call answered from the record. <code>a2ui-spectra test</code> replays them all in CI.</td>
+  </tr>
+</table>
 
 It restarts your agent on save, and runs the last turn again with one press.
 
