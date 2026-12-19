@@ -38,7 +38,12 @@ Adds a **Developer tools** section to the Community Projects page (`docs/site/sr
 
 ## What Spectra is
 
-**Spectra** is a debugging and observation tool for the developer of an A2UI agent. It runs as one local process beside the agent and shows **each turn on one screen**: the exact model request and response, the tool calls, the A2UI messages, their checks against the schema and the catalog, and a live preview. A turn can be saved and **replayed with every model and tool call answered from the record**.
+**Spectra** is a debugging and observation tool for the developer of an A2UI agent. It runs as one local process beside the agent and puts **each turn on one screen**:
+
+- **See every turn:** the exact model request and response, the tool calls and the A2UI messages, step by step.
+- **Check it:** each response against its protocol version's schema and the catalog.
+- **Preview it:** the surface drawn live, with the basic catalog or the developer's own renderer.
+- **Record and replay it:** a saved turn runs again with every model and tool call answered from the record.
 
 <img alt="One turn of a mail agent in Spectra's viewer: its steps, the model calls, the tool call and the A2UI messages, on the left; the preview and the component tree on the right; the two problems Spectra's binding check names on the createSurface message below" src="https://raw.githubusercontent.com/retz8/a2ui-spectra/main/docs/images/mail-turn-light.png" width="640">
 
