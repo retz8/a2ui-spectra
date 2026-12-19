@@ -18,7 +18,9 @@
 
 ![The mail sample agent under Spectra: a message sent, the inbox drawn with no senders, Spectra naming the problem, the prompt's line binding the sender to from changed to sender, and the turn run again with the senders drawn, then replayed for free and passed](docs/images/spectra-demo.gif)
 
-<sub>The mail sample agent in this repository, on Gemini: a surface drawn wrong, the problem Spectra names followed to the line of the prompt behind it, the fix run again and replayed for free. <a href="docs/images/spectra-demo.mp4">The full video</a>, 1 min 40 s.</sub>
+<sub>The mail sample agent in this repository, on Gemini: a surface drawn wrong, the problem Spectra names followed to the line of the prompt behind it, the fix run again and replayed for free. The full video, 1 min 40 s:</sub>
+
+https://github.com/user-attachments/assets/231d8d1d-b26e-42f9-9f56-8f9a0aabfbe1
 
 ## Why
 
