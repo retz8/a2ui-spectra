@@ -41,7 +41,7 @@ Or `uvx a2ui-spectra`, from PyPI. **Nothing is added to your agent's code.**
   </tr>
   <tr>
     <td><b>Preview it</b></td>
-    <td>The surface drawn live, with <b>your own components and renderer</b>. Press a button and see the exact action your agent would receive.</td>
+    <td>The surface drawn live: the basic catalog with no setup, <b>your own components and renderer</b> through a preview page. Press a button and see the exact action your agent would receive.</td>
   </tr>
   <tr>
     <td><b>Record and replay it</b></td>
@@ -53,7 +53,7 @@ It restarts your agent on save, and runs the last turn again with one press.
 
 ### What it works with
 
-**Today,** in `0.1.0`: A2UI **v1.0, v0.9.1 and v0.9** · **A2A** 1.0 and 0.3 · any language, any framework · macOS, Linux and Windows. With upstream's Python or TypeScript agent SDK, it also shows which text became which component. The full list is in [What Spectra supports](https://github.com/retz8/a2ui-spectra#what-spectra-supports).
+**Today,** in `0.1.0`: A2UI **v1.0, v0.9.1 and v0.9** · **A2A** 1.0 and 0.3 · any language, any framework · macOS, Linux and Windows. Add the wrapper for upstream's Python or TypeScript agent SDK, and it also shows which text became which component. The full list is in [What Spectra supports](https://github.com/retz8/a2ui-spectra#what-spectra-supports).
 
 **Next:** more transports, AG-UI first · the Dart agent SDK · previews on Flutter and SwiftUI.
 
