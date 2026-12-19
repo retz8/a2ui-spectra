@@ -34,11 +34,11 @@ Everything below this line is the pull request's body.
 
 Adds a **Developer tools** section to the Community Projects page (`docs/site/src/content/docs/ecosystem/renderers.mdx`), between "Catalogs and component libraries" and "Related generative UI projects", with one row: [Spectra](https://github.com/retz8/a2ui-spectra).
 
+The **Developer tools** section is new because none of the page's four sections holds a tool, while the page's description ("…and tools built around the A2UI protocol") and its steps to submit ("a renderer, library, or tool") name tools. Its columns follow the other tables', with "Works with" in place of "Platform".
+
 **Spectra** is a debugging and observation tool for the developer of an A2UI agent. It runs as one local process beside the agent and shows each turn on one screen: the exact model request and response, the tool calls, the A2UI messages, their checks against the schema and the catalog, and a live preview. A turn can be saved and replayed with every model and tool call answered from the record.
 
 ![One turn of a mail agent in Spectra's viewer: its steps, the model calls, the tool call and the A2UI messages, on the left; the preview and the component tree on the right; the two problems Spectra's binding check names on the createSurface message below](https://raw.githubusercontent.com/retz8/a2ui-spectra/main/docs/images/mail-turn-light.png)
-
-The section is new because none of the page's four sections holds a tool, while the page's description ("…and tools built around the A2UI protocol") and its steps to submit ("a renderer, library, or tool") name tools. Its columns follow the other tables', with "Works with" in place of "Platform".
 
 **Listing criteria**
 
