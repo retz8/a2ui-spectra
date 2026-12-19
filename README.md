@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#what-spectra-supports">Supports</a> · <a href="#how-each-part-works">Design docs</a>
+  <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#what-spectra-supports">Supports</a> · <a href="#how-each-part-works">Design docs</a> · <a href="#contributing">Contributing</a>
 </p>
 
-![A message sent to upstream's Python restaurant finder from Spectra's viewer: the model call, the tool call and the A2UI messages arrive as steps while the surface draws itself in the preview](docs/images/turn.gif)
+![The mail sample agent under Spectra: a message sent, the inbox drawn with no senders, Spectra naming the problem, the prompt's line binding the sender to from changed to sender, and the turn run again with the senders drawn, then replayed for free and passed](docs/images/spectra-demo.gif)
 
-<sub>The Python restaurant finder from upstream, the A2UI repository, on Gemini, at four times speed.</sub>
+<sub>The mail sample agent in this repository, on Gemini: a surface drawn wrong, the problem Spectra names followed to the line of the prompt behind it, the fix run again and replayed for free. <a href="docs/images/spectra-demo.mp4">The full video</a>, 1 min 40 s.</sub>
 
 ## Why
 
@@ -34,11 +34,11 @@ The evidence is scattered across logs, the network and the browser, and every re
 ## What you get
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/viewer-dark.png">
-  <img alt="The same turn, once it has ended: Spectra opens it on its one problem, a parse the agent SDK stopped because the block created the surface a second time, with the model reply it read, the call that retried it, and the raw text" src="docs/images/viewer-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/mail-turn-dark.png">
+  <img alt="The mail sample's turn, once it has ended: Spectra opens it on its first problem, on the createSurface message, where the data model has no value at from in 4 of 4 items; its steps list the two model calls, the search_threads tool call, the parse and the A2UI messages, and the preview draws the inbox from the sample's own page" src="docs/images/mail-turn-light.png">
 </picture>
 
-<sub>The same turn, once it has ended. Spectra opens it on its one problem: the agent SDK stopped the parse because the block created the surface a second time. The problem links to the model reply the parse read and the model call that retried it.</sub>
+<sub>The mail sample's turn from the video, once it has ended. Spectra opens it on its first problem: each row's avatar and headline are bound to <code>from</code>, which the data model never fills, since the tool's result names the field <code>sender</code>. Show line takes a problem to the line of the message it is on.</sub>
 
 - **See inside the turn.** The exact model request, tokens and cost, every tool call, the raw text, and the surface, step by step.
 - **Catch mistakes.** Each response is checked against its schema and catalog: unknown components, child ids that point nowhere, loops, bindings the data model never fills.
@@ -128,7 +128,23 @@ On macOS and Windows, prefer `npx`, `uvx` or the install scripts: the binary the
 
 ## First run
 
-### 1. Start your agent under Spectra
+### Try it on the sample agent
+
+The [mail sample](samples/mail/README.md) is the agent in the video: a small TypeScript agent on Gemini, with a mail app's catalog of its own and an MCP server holding a made-up inbox. With Node 22.18 or later and a Gemini API key from Google AI Studio, whose free tier offers the model it calls:
+
+```sh
+git clone https://github.com/retz8/a2ui-spectra.git
+cd a2ui-spectra/samples/mail
+npm install
+cp .env.example .env   # then set GEMINI_API_KEY in .env
+npx a2ui-spectra run -- npm start
+```
+
+In the viewer that opens, send "What's unread in my inbox?". The [sample's README](samples/mail/README.md) has its parts and the ports they use.
+
+### On your own agent
+
+#### 1. Start your agent under Spectra
 
 From your agent's folder, give the URL your agent serves A2A on, then the command that starts it:
 
@@ -152,7 +168,7 @@ a2ui-spectra run --agent-url http://localhost:10002 -- node agent.js
 >   a2ui-spectra run --agent-url http://localhost:10002 -- uv run .
 > ```
 
-### 2. Send a message
+#### 2. Send a message
 
 The viewer opens in your browser. Send a message from its message box, and the turn arrives step by step. A save in the folder restarts the agent; Ctrl-C stops both.
 
@@ -317,6 +333,7 @@ The turn record, the file format every fixture is, is specified in [`specificati
 | [`conformance/`](conformance/README.md)                                                                                                                        | The turn record's shared test data                                   |
 | [`skills/a2ui-spectra/`](skills/a2ui-spectra/SKILL.md)                                                                                                         | The skill for a coding agent using Spectra                           |
 | [`samples/preview/`](samples/preview/react/README.md)                                                                                                          | Sample catalog apps, one per preview adapter                         |
+| [`samples/mail/`](samples/mail/README.md)                                                                                                                      | The mail sample: an agent, its catalog and preview page              |
 
 ### Development
 
@@ -333,3 +350,9 @@ node scripts/check_links.mjs
 ```
 
 Each package's README closes with its own commands. The licence is Apache 2.0, as upstream's.
+
+## Contributing
+
+Issues are welcome, in [the issue tracker](https://github.com/retz8/a2ui-spectra/issues).
+
+Outside code is not merged for now.
