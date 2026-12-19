@@ -13,6 +13,12 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/a2ui-spectra"><img alt="npm" src="https://img.shields.io/npm/v/a2ui-spectra.svg"></a>
+  <a href="https://pypi.org/project/a2ui-spectra/"><img alt="PyPI" src="https://img.shields.io/pypi/v/a2ui-spectra.svg"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/retz8/a2ui-spectra.svg"></a>
+</p>
+
+<p align="center">
   <a href="#install">Install</a> · <a href="#first-run">First run</a> · <a href="#preview-your-own-catalog">Preview</a> · <a href="#opentelemetry-instrumentation">OpenTelemetry</a> · <a href="#with-a-coding-agent">Coding agents</a> · <a href="#how-it-works">How it works</a> · <a href="#what-spectra-supports">Supports</a> · <a href="#how-each-part-works">Design docs</a> · <a href="#contributing">Contributing</a>
 </p>
 
